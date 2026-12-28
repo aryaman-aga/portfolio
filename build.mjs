@@ -45,7 +45,7 @@ const page = ({ r, path, title, description, body, cls = '' }) => `<!doctype htm
 <html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${site}/${path}">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:type" content="website"><meta property="og:url" content="${site}/${path}"><meta property="og:image" content="${site}/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#181613">
+<meta name="theme-color" content="#0c0c0c">
 <script>document.documentElement.dataset.theme=(()=>{try{return localStorage.theme}catch{}})()||'dark'</script>
 <link rel="icon" href="${r}favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&display=swap"><link rel="stylesheet" href="${r}style.css">
