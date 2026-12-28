@@ -83,7 +83,7 @@ canvas { image-rendering: pixelated; display: block; }
 .sections { position: sticky; bottom: 0; z-index: 3; padding: 26px 0 calc(26px + env(safe-area-inset-bottom)); font-size: .85rem; background: linear-gradient(transparent, var(--bg) 40%); }
 .sections ul { display: flex; } .sections li + li::before { content: '·'; margin: 0 10px; color: var(--dim); }
 .sections a { color: var(--dim); text-decoration: none; padding: 6px 0; } .sections a:hover, .sections [aria-current] { color: var(--text); } .sections [aria-current] { font-weight: 500; }
-.cat { position: absolute; left: 0; top: 4px; width: 36px; height: 24px; transition: translate .9s linear; }
+.cat { position: absolute; left: 0; top: 4px; width: 36px; height: 24px; }
 .theme { position: fixed; right: 22px; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 6; width: 32px; height: 32px; color: var(--dim); } .theme:hover { color: var(--text); } .theme .px { width: 18px; }
 [data-theme=light] .sun, [data-theme=dark] .moon { display: none; }
 footer { padding: 76px 0 40px; font-size: .8rem; color: var(--dim); }

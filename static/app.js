@@ -26,24 +26,39 @@ if ($('.home')) {
   const grow = () => { const top = list.getBoundingClientRect().top; plant(stem, $$('.when', list).map(w => { const r = w.getBoundingClientRect(); return r.top - top + r.height / 2; }), list.offsetHeight, 2.2); };
   new ResizeObserver(grow).observe(list); redraws.push(grow);
 
-  const pet = $('.cat'), nav = $('.sections'); let step = 0, walking = 0, dir = 1, at = null, x = 0;
-  const pose = () => { cat(pet, walking > 0 ? `walk${step % 2}` : 'sleep', walking > 0 ? 0 : reduced.matches ? 1 : step % 5); pet.style.scale = walking > 0 && dir < 0 ? '-1 1' : ''; };
+  const pet = $('.cat'), nav = $('.sections'); let at = null, x = 0, to = 0, speed = 0, walked = 0, rise = 0, left = false, zzz = 0, last = 0, frame = 0;
+  const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n)), still = () => reduced.matches || motion.off;
+  const pose = () => {
+    cat(pet, { rise, walked, swing: clamp(Math.abs(speed) / 50, 0, 1), left, zzz: rise ? 0 : reduced.matches ? 2 : zzz });
+    pet.style.translate = `${Math.round(x * devicePixelRatio) / devicePixelRatio}px`;
+  };
+  // One clock for the whole walk: get up, speed up, slow down on arrival, lie down. A new target mid-walk just changes where it is heading.
+  const walk = now => {
+    const dt = Math.min(0.05, (now - last) / 1000), gap = to - x, there = Math.abs(gap) < 0.5 && Math.abs(speed) < 25; last = now;
+    if (there) { x = to; speed = 0; }
+    rise = clamp(rise + dt * (there ? -3 : 6), 0, 1);
+    if (!there && rise === 1) {
+      const want = Math.sign(gap) * Math.min(110, Math.sqrt(500 * Math.abs(gap)));
+      speed += clamp(want - speed, -500 * dt, 500 * dt); x += speed * dt; walked += Math.abs(speed) * dt / 2; if (speed) left = speed < 0;
+    }
+    pose(); frame = there && !rise ? 0 : requestAnimationFrame(walk);
+  };
+  const jump = () => { cancelAnimationFrame(frame); frame = speed = rise = 0; x = to; pose(); };
   const place = link => { const to = link.getBoundingClientRect(), n = nav.getBoundingClientRect(); return Math.max(0, to.left - n.left + to.width / 2 - 18); };
   const go = id => {
     if (at === id) return; const first = at === null; at = id;
     $$('a', nav).forEach(a => a.hash === `#${id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-    const to = place($(`a[href="#${id}"]`, nav)); dir = to < x ? -1 : 1; x = to;
-    if (first || reduced.matches || motion.off) pet.style.transition = 'none'; else { pet.style.transition = ''; walking = 6; }
-    pet.style.translate = `${x}px`; art.show(id); pose();
+    to = place($(`a[href="#${id}"]`, nav)); art.show(id);
+    if (first || still()) jump(); else if (!frame) { last = performance.now(); frame = requestAnimationFrame(walk); }
   };
-  setInterval(() => { if (document.hidden || reduced.matches || motion.off) return; step++; if (walking > 0 || step % 4 === 0) { walking--; pose(); } }, 160);
+  setInterval(() => { if (document.hidden || still() || frame) return; zzz = (zzz + 1) % 4; pose(); }, 640);
   redraws.push(pose);
-  $('.motion').onclick = e => { motion.off = !motion.off; walking = 0; pose(); e.target.textContent = motion.off ? 'Play motion' : 'Pause motion'; };
+  $('.motion').onclick = e => { motion.off = !motion.off; jump(); e.target.textContent = motion.off ? 'Play motion' : 'Pause motion'; };
   const sections = $$('.home section');
   const spot = () => { const mid = innerHeight / 2; go(sections.findLast(s => s.getBoundingClientRect().top <= mid)?.id ?? 'intro'); };
   addEventListener('scroll', spot, { passive: true }); spot();
-  addEventListener('resize', () => { x = place($('[aria-current]', nav)); pet.style.translate = `${x}px`; });
-  document.fonts?.ready.then(() => { x = place($('[aria-current]', nav)); pet.style.translate = `${x}px`; });
+  const settle = () => { to = place($('[aria-current]', nav)); if (!frame) jump(); };
+  addEventListener('resize', settle); document.fonts?.ready.then(settle);
 }
 
 // smooth scrolling only for clicks, so arriving at /#work lands there at once

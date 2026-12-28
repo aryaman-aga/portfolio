@@ -286,8 +286,7 @@ const THUMBS = {
 
 const CAT = {
   sleep: ['                  ', '     ooooooo  o o ', '   oodoodoooo ooo ', '  oodoodooooooooo ', ' ooooooooooooxoxo ', ' oooooooooooooooo ', '  cccccccccccccc  '],
-  walk0: [' o            o o ', ' o            ooo ', '  o ooooooooooxxo ', '   oodoodoooooooo ', '   ooodoodooooo   ', '   ooooooooooo    ', '   o c      o c   '],
-  walk1: ['  o           o o ', ' o            ooo ', ' o  ooooooooooxxo ', '  ooodoodooooooo  ', '   ooodoodooooo   ', '   ooooooooooo    ', '    oc       oc   '],
+  walk: ['            o   o ', '            ooooo ', '            oxoxo ', '   oodoodoooooooo ', '  ooodoodoooooo   ', '  oooooooooooo    ', '   ooooooooooo    '],
 };
 const CAT_KEY = { o: GOLD, d: CORAL, c: CORAL, x: INK };
 
@@ -299,9 +298,21 @@ export function thumbnails() {
   for (const c of document.querySelectorAll('canvas[data-thumb]')) { const g = new Grid(c.width, c.height); THUMBS[c.dataset.thumb](g); paintCanvas(c, g); }
 }
 
-export function cat(canvas, pose, zzz = 0) {
-  const g = new Grid(18, 12); g.sprite(0, 5, CAT[pose], CAT_KEY);
-  if (zzz) { const y = 4 - zzz; g.rect(14, y, 4, 1, BLUE); g.px(16, y + 1, BLUE); g.px(15, y + 2, BLUE); g.rect(14, y + 3, 4, 1, BLUE); }
+// rise: 0 asleep to 1 standing. walked: distance in cat pixels, which sets the step, so planted feet stay put. swing: how far the legs reach, 0 to 1.
+export function cat(canvas, { rise = 0, walked = 0, swing = 0, left = false, zzz = 0 }) {
+  const g = new Grid(18, 12), down = Math.round((1 - rise) * 3);
+  if (!rise) g.sprite(0, 5, CAT.sleep, CAT_KEY);
+  else {
+    // Hip, place in the 12-pixel stride, colour: far legs first. A foot is down for 7 pixels and in the air for 5.
+    for (const [hip, beat, c] of [[5, 6, CORAL], [10, 9, CORAL], [4, 0, GOLD], [11, 3, GOLD]]) {
+      const k = (Math.floor(walked) + beat) % 12, foot = k < 7 ? 3 - k : k - 9;
+      g.line(hip, 8 + down, hip + foot * swing, 11 - (k < 7 ? 0 : swing), c);
+    }
+    g.sprite(0, 2 + down, CAT.walk, CAT_KEY);
+    const sway = Math.floor(walked / 12) % 2; [[1, 5], [sway, 4], [0, 3], [1 - sway, 2]].forEach(([x, y]) => g.px(x, y + down, GOLD));
+  }
+  if (left) for (let y = 0; y < g.h; y++) g.d.subarray(y * g.w, (y + 1) * g.w).reverse();
+  if (zzz) { const x = left ? 0 : 14, y = 3 - zzz; g.rect(x, y, 4, 1, BLUE); g.px(x + 2, y + 1, BLUE); g.px(x + 1, y + 2, BLUE); g.rect(x, y + 3, 4, 1, BLUE); }
   paintCanvas(canvas, g);
 }
 
