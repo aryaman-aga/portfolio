@@ -4,7 +4,7 @@ const gh = repo => `https://github.com/aryaman-aga/${repo}`;
 export const me = {
   name: 'Aryaman Agarwal', handle: 'aryaman', city: 'New Delhi', repo: 'aryaman-aga/portfolio',
   email: 'aryaman2212@gmail.com', github: 'https://github.com/aryaman-aga',
-  linkedin: 'https://www.linkedin.com/in/aryaman-agarwal-5b5a821b2/', leetcode: 'https://leetcode.com/u/aryaman2212/',
+  linkedin: 'https://www.linkedin.com/in/aryaman-agarwal-5b5a821b2/', twitter: 'https://x.com/aryamanagarwa12', leetcode: 'https://leetcode.com/u/aryaman2212/',
   description: 'Aryaman Agarwal, backend engineer and mathematics and computing student at NSUT. Incoming Core Risk Engineer at BlackRock.',
 };
 

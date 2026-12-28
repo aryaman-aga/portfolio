@@ -20,6 +20,7 @@ const I = {
   pin: ['..rrrrr..', '.rrrrrrr.', '.rrwwwrr.', '.rrwwwrr.', '.rrrrrrr.', '..rrrrr..', '...rrr...', '....r....', '.........'],
   mail: ['.........', 'ddddddddd', 'dwdddddwd', 'ddwdddwdd', 'dddwdwddd', 'ddddwdddd', 'ddddddddd', 'ddddddddd', '.........'],
   linkedin: ['bbbbbbbbb', 'bbbbbbbbb', 'bwbbbbbbb', 'bbbwwwwbb', 'bwbwbbwbb', 'bwbwbbwbb', 'bwbwbbwbb', 'bbbbbbbbb', 'bbbbbbbbb'],
+  twitter: ['kkk....kk', '.kkk..kk.', '..kk.kk..', '...kkk...', '...kkk...', '..kk.kk..', '.kk..kkk.', 'kk....kkk'],
   github: ['.k.....k.', '.kk...kk.', '.kkkkkkk.', 'kkkkkkkkk', 'kkwkkkwkk', 'kkkkkkkkk', '.kkkkkkk.', '...kkk...', '..kk.kk..'],
   leetcode: ['.....y...', '....y....', '...y.....', '..y...yy.', '.y.kkkkk.', '..y...yy.', '...y.y...', '....y....', '.........'],
   nsut: ['....d....', '..ddddd..', 'ddddddddd', '..ddddd.y', '..ddddd.y', '..ddddd.y', '...ddd..y', '.........', '.........'],
@@ -79,7 +80,7 @@ const home = page({ r: './', path: '', cls: 'home', title: `${me.name}'s Corner`
 <section id="intro"><header><h1>Hi, I’m <span translate="no">${me.name.split(' ')[0]}</span></h1><p class="place">${tile(I.pin)} ${me.city} · <time class="clock" title="My local time">IST</time></p></header>
 <p>Backend engineer, with a soft spot for machine learning you can trust. I like building things people can actually use. Studying maths and computing at <span class="nb">${tile(I.nsut)} ${hover(by('NSUT'), '#work')}</span>, a Knight on <span class="nb">${tile(I.leetcode)} <a href="${me.leetcode}" ${ext}>LeetCode</a></span>, and joining <span class="nb">${mark('B')} ${hover(by('BlackRock'), '#work')}</span> next.</p>
 <p>I also take photos (yup, that’s my hobby).</p>
-<p class="reach">Reach out on <span class="nb">${tile(I.mail)} <a href="mailto:${me.email}">Email</a>,</span> <span class="nb">${tile(I.linkedin)} <a href="${me.linkedin}" ${ext}>LinkedIn</a></span> or <span class="nb">${tile(I.github)} <a href="${me.github}" ${ext}>GitHub</a></span></p></section>
+<p class="reach">Reach out on <span class="nb">${tile(I.mail)} <a href="mailto:${me.email}">Email</a>,</span> <span class="nb">${tile(I.linkedin)} <a href="${me.linkedin}" ${ext}>LinkedIn</a>,</span> <span class="nb">${tile(I.twitter)} <a href="${me.twitter}" ${ext}>Twitter</a></span> or <span class="nb">${tile(I.github)} <a href="${me.github}" ${ext}>GitHub</a></span></p></section>
 <section id="work"><h2>Work</h2><div class="timeline"><canvas class="plant" aria-hidden="true"></canvas><ol>${work.map(row).join('')}</ol></div></section>
 <section id="live"><h2>Live</h2><ul class="cards">${live.map(l => `<li><a href="${l.url}" ${ext}><canvas data-thumb="${l.art}" width="86" height="54" aria-hidden="true"></canvas><span><strong><b>${l.name}</b>${l.host}</strong><span>${l.line}</span></span></a></li>`).join('')}</ul></section>
 <section id="projects"><h2>Projects <small>Backend, AI agents and a bit of security</small></h2><ul class="grid">${projects.map(p => `<li><a href="projects/${p.slug}/"><canvas data-thumb="${p.slug}" width="52" height="42" aria-hidden="true"></canvas><span><b>${p.name}</b>${p.badge ? ` <small>${p.badge}</small>` : ''}<span>${p.line}</span></span></a></li>`).join('')}</ul></section>
