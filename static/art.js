@@ -61,13 +61,14 @@ class Grid {
     for (let y = from; y < this.h; y++) for (let x = 0; x < this.w; x++)
       if (dither(x - this.ox + 4096, y, 91) < Math.pow((y - from) / (this.h - from), 0.8)) this.d[y * this.w + x] = 0;
   }
-  paint(ctx, from, mix = 1) {
+  // Show `from` in every cell the dissolve hasn't reached yet.
+  blend(from, mix) {
+    for (let i = 0; i < this.d.length; i++) if (dither(i % this.w, i / this.w | 0, 7) > mix) this.d[i] = from.d[i];
+  }
+  paint(ctx) {
     const lut = [0, ...PALETTES[theme()].map(h => { const n = parseInt(h.slice(1), 16); return (255 << 24 | (n & 255) << 16 | (n >> 8 & 255) << 8 | n >> 16) >>> 0; })];
     const img = ctx.createImageData(this.w, this.h), out = new Uint32Array(img.data.buffer);
-    for (let i = 0; i < this.d.length; i++) {
-      const old = from && dither(i % this.w, i / this.w | 0, 7) > mix;
-      out[i] = lut[old ? from.d[i] : this.d[i]];
-    }
+    for (let i = 0; i < this.d.length; i++) out[i] = lut[this.d[i]];
     ctx.putImageData(img, 0, 0);
   }
 }
@@ -232,22 +233,20 @@ const THUMBS = {
     for (let j = 0; j < 19; j++) { const w = j < 10 ? 16 : Math.max(2, 16 - (j - 9) * 1.7 | 0); g.rect(39 - (w >> 1), 18 + j, w, 1, j < 1 ? CREAM : BLUE); g.px(39 - (w >> 1), 18 + j, CREAM); g.px(38 + (w >> 1), 18 + j, CREAM); }
     g.line(35, 25, 38, 28, CREAM); g.line(35, 26, 38, 29, CREAM); g.line(38, 28, 43, 22, CREAM); g.line(38, 29, 43, 23, CREAM);
   },
-  mediconnect(g) {
-    ground(g, BLUE); g.glow(40, 26, 12, 11, PINK, 0.8); card(g, 9, 7, 27, 27); g.rect(9, 7, 27, 6, CORAL); g.rect(14, 3, 2, 7, INK); g.rect(29, 3, 2, 7, INK);
-    for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) g.rect(12 + c * 5, 16 + r * 5, 3, 3, r === 1 && c === 2 ? GREEN : r * 5 + c > 17 ? CREAM : PINK);
-    g.disc(39, 29, 8, INK); g.disc(39, 29, 7, GREEN); g.rect(38, 24, 3, 11, CREAM); g.rect(34, 28, 11, 3, CREAM);
+  oncall(g) {
+    ground(g, CORAL); g.glow(26, 18, 30, 18, BLUE, 0.6);
+    const node = (u, y, c) => { g.disc(u, y, 4, LINE); g.disc(u, y, 3, c); };
+    for (const y of [8, 19, 30]) { g.line(10, 19, 25, y, LINE); g.line(25, y, 40, 19, LINE); }
+    node(25, 8, GOLD); node(25, 19, BLUE); node(25, 30, GREEN);
+    g.rect(3, 11, 13, 16, INK); g.rect(5, 10, 9, 18, INK); g.disc(9, 17, 4, CORAL); g.rect(5, 17, 9, 5, CORAL); g.rect(4, 22, 11, 2, CREAM); g.rect(8, 24, 3, 2, GOLD); g.px(7, 15, CREAM); g.px(7, 16, CREAM);
+    g.rect(35, 11, 13, 17, INK); g.rect(36, 12, 11, 15, CREAM); g.rect(38, 14, 7, 1, BLUE); g.rect(38, 17, 5, 1, BLUE);
+    g.line(38, 22, 40, 24, GREEN); g.line(40, 24, 44, 20, GREEN); g.line(38, 23, 40, 25, GREEN); g.line(40, 25, 44, 21, GREEN);
   },
-  medxai(g) {
-    ground(g, BLUE); card(g, 8, 4, 36, 30, INK); g.rect(9, 5, 34, 28, BLUE, 0.22);
-    g.rect(25, 7, 2, 25, CREAM);
-    for (let i = 0; i < 6; i++) { const w = 7 + Math.min(i, 3) * 1.5 | 0, y = 9 + i * 4; g.line(24, y, 24 - w, y + 2, CREAM); g.line(24 - w, y + 2, 23 - w, y + 4, CREAM); g.line(27, y, 27 + w, y + 2, CREAM); g.line(27 + w, y + 2, 28 + w, y + 4, CREAM); }
-    g.glow(34, 21, 9, 9, GOLD, 1.3); g.glow(34, 21, 6, 6, CORAL, 1.5); g.disc(34, 21, 1, CREAM); g.frame(26, 13, 17, 17, GREEN); g.rect(30, 13, 9, 1, INK); g.rect(30, 29, 9, 1, INK); g.rect(26, 17, 1, 9, INK); g.rect(42, 17, 1, 9, INK);
-  },
-  safeornot(g) {
-    ground(g, PINK); card(g, 4, 6, 28, 12); g.rect(8, 20, 5, 2, CREAM); g.rect(8, 22, 3, 2, CREAM);
-    g.rect(7, 9, 15, 1, BLUE); g.rect(7, 12, 11, 1, BLUE); g.rect(7, 15, 13, 1, BLUE); g.line(24, 12, 26, 14, GREEN); g.line(24, 13, 26, 15, GREEN); g.line(26, 14, 30, 9, GREEN); g.line(26, 15, 30, 10, GREEN);
-    card(g, 19, 23, 28, 11, CORAL); g.rect(38, 36, 5, 2, CORAL); g.rect(40, 38, 3, 2, CORAL);
-    g.rect(22, 26, 10, 1, CREAM); g.rect(22, 29, 12, 1, CREAM); g.rect(22, 32, 7, 1, CREAM); g.line(38, 25, 44, 31, CREAM); g.line(39, 25, 45, 31, CREAM); g.line(44, 25, 38, 31, CREAM); g.line(45, 25, 39, 31, CREAM);
+  halfsaid(g) {
+    ground(g, GREEN); g.glow(38, 12, 15, 13, GOLD, 0.8); card(g, 6, 6, 24, 29);
+    g.rect(9, 9, 12, 2, INK); for (let i = 0; i < 4; i++) { g.rect(9, 15 + i * 5, 18, 1, BLUE); if (i < 3) g.rect(10, 13 + i * 5, [13, 9, 15][i], 1, CORAL); }
+    g.rect(27, 9, 21, 13, INK); g.rect(28, 10, 19, 11, CORAL); g.rect(30, 22, 5, 2, INK); g.rect(30, 21, 3, 2, CORAL);
+    [2, 5, 8, 4, 7, 3].forEach((h, i) => g.rect(31 + i * 2 + (i >> 1), 16 - (h >> 1), 1, h, CREAM));
   },
 };
 
@@ -291,27 +290,31 @@ export function ditherMask() {
   document.documentElement.style.setProperty('--fray', `url(${c.toDataURL()})`);
 }
 
-// The banner: dissolves between scenes and redraws the moving parts a few times a second.
+// The banner: dissolves between scenes and keeps the moving parts going at about 30 frames a second.
 export function banner(canvas) {
-  const ctx = canvas.getContext('2d'), HEIGHT = 64;
-  let cache = {}, now = null, prev = null, started = 0, frozen = null;
+  const ctx = canvas.getContext('2d'), HEIGHT = 64, DISSOLVE = 500;
+  let cache = {}, now = null, shown = null, from = null, started = 0, last = 0;
+  const still = name => { if (!cache[name]) { const g = new Grid(canvas.width, HEIGHT, canvas.width >> 1); SCENES[name].draw(g); cache[name] = g; } return cache[name]; };
+  const idle = window.requestIdleCallback ?? (f => setTimeout(f, 50));
+  // Drawing a scene takes tens of milliseconds, so do them all while idle and never mid-scroll.
+  const prepare = () => { const next = Object.keys(SCENES).find(n => !cache[n]); if (next) idle(() => { still(next); prepare(); }); };
   const size = () => {
     const cell = devicePixelRatio >= 2 ? 2.5 : 3, w = Math.ceil(innerWidth / cell / 2) * 2;
     if (canvas.width === w && canvas.height === HEIGHT) return;
     canvas.width = w; canvas.height = HEIGHT; canvas.style.width = w * cell + 'px'; canvas.style.height = HEIGHT * cell + 'px';
-    cache = {}; frozen = null;
+    cache = {}; from = shown = null; prepare();
   };
-  const still = name => { if (!cache[name]) { const g = new Grid(canvas.width, HEIGHT, canvas.width >> 1); SCENES[name].draw(g); cache[name] = g; } return cache[name]; };
-  const frame = (name, t) => { const g = still(name).copy(); SCENES[name].live(g, t); return g; };
   const render = () => {
     if (!now) return;
-    const time = performance.now(), t = reduced.matches ? 3 : time / 1000, g = frame(now, t);
-    const mix = reduced.matches ? 1 : Math.min(1, (time - started) / 600);
-    g.paint(ctx, mix < 1 ? frozen : null, mix);
-    if (mix < 1) requestAnimationFrame(render); else prev = g;
+    const time = performance.now(), quiet = reduced.matches || motion.off, g = still(now).copy();
+    SCENES[now].live(g, reduced.matches ? 3 : time / 1000);
+    const mix = quiet ? 1 : (time - started) / DISSOLVE;
+    if (from && mix < 1) g.blend(from, mix); else from = null;
+    g.paint(ctx); shown = g;
   };
-  size();
-  addEventListener('resize', () => { size(); prev = null; render(); });
-  setInterval(() => { if (!document.hidden && !reduced.matches && !motion.off) render(); }, 160);
-  return { show(name) { if (name === now) return; frozen = prev; now = name; started = frozen ? performance.now() : -1e4; render(); }, render };
+  const loop = time => { if (!reduced.matches && !motion.off && time - last > 30) { last = time; render(); } requestAnimationFrame(loop); };
+  size(); requestAnimationFrame(loop);
+  addEventListener('resize', () => { size(); render(); });
+  // Dissolve from whatever is on screen, even if that is itself half way through a dissolve.
+  return { show(name) { if (name === now) return; from = shown; now = name; started = performance.now(); if (!from || reduced.matches || motion.off) render(); }, render };
 }

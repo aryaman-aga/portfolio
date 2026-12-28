@@ -1,7 +1,7 @@
 // Turns content.mjs into static pages in dist/. No dependencies.
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
-import { me, work, live, projects, more, wins, skills } from './content.mjs';
+import { me, work, live, projects, wins, skills } from './content.mjs';
 
 const env = process.env;
 const site = (env.SITE_URL || (env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:4321')).replace(/\/$/, '');
@@ -38,7 +38,6 @@ const mark = m => `<span class="tile letter" aria-hidden="true">${m}</span>`;
 const index = r => [
   ...['home:#intro', 'work:#work', 'live:#live', 'projects:#projects', 'wins:#wins'].map(s => { const [t, h] = s.split(':'); return { t, k: 'section', u: r + h }; }),
   ...projects.map(p => ({ t: p.title, k: `project · ${p.year}`, u: `${r}projects/${p.slug}/` })),
-  ...more.map(([t, u]) => ({ t, k: 'elsewhere', u })),
 ];
 const terminalData = { me, skills, sections: ['work', 'live', 'projects', 'wins'], projects: projects.map(p => [p.slug, p.line]), work: work.map(w => [w.when, w.name, w.role]), wins: wins.map(w => [w[1], w[2]]) };
 
@@ -80,8 +79,7 @@ const home = page({ r: './', path: '', cls: 'home', title: `${me.name.toLowerCas
 <p class="reach">reach out on <span class="nb">${tile(I.mail)} <a href="mailto:${me.email}">email</a></span> or <span class="nb">${tile(I.linkedin)} <a href="${me.linkedin}" ${ext}>linkedin</a></span> · <span class="nb">${tile(I.github)} <a href="${me.github}" ${ext}>github</a></span></p></section>
 <section id="work"><h2>work</h2><div class="timeline"><canvas class="plant" aria-hidden="true"></canvas><ol>${work.map(row).join('')}</ol></div></section>
 <section id="live"><h2>live</h2><ul class="cards">${live.map(l => `<li><a href="${l.url}" ${ext}><img src="./shots/${l.shot}.jpg" alt="" width="760" height="475" loading="lazy"><span><strong><b>${l.name}</b>${l.host}</strong><span>${l.line}</span></span></a></li>`).join('')}</ul></section>
-<section id="projects"><h2>projects <small>backend, machine learning and a bit of security</small></h2><ul class="grid">${projects.map(p => `<li><a href="projects/${p.slug}/"><canvas data-thumb="${p.slug}" width="52" height="42" aria-hidden="true"></canvas><span><b>${p.name}</b>${p.badge ? ` <small>${p.badge}</small>` : ''}<span>${p.line}</span></span></a></li>`).join('')}</ul>
-<details class="others"><summary>more projects</summary><ul>${more.map(([n, u, d]) => `<li><a href="${u}" ${ext}>${n}</a> ${d}</li>`).join('')}</ul></details></section>
+<section id="projects"><h2>projects <small>backend, ai agents and a bit of security</small></h2><ul class="grid">${projects.map(p => `<li><a href="projects/${p.slug}/"><canvas data-thumb="${p.slug}" width="52" height="42" aria-hidden="true"></canvas><span><b>${p.name}</b>${p.badge ? ` <small>${p.badge}</small>` : ''}<span>${p.line}</span></span></a></li>`).join('')}</ul></section>
 <section id="wins"><h2>wins</h2><ol class="wins">${wins.map(([g, v, t, u]) => `<li><span class="group">${g}</span><span class="value">${v}</span>${u ? `<a href="${u}"${u.startsWith('http') ? ` ${ext}` : ''}>${t}</a>` : `<span>${t}</span>`}</li>`).join('')}</ol></section>
 <nav class="sections" aria-label="Sections"><canvas class="cat" aria-hidden="true"></canvas><ul>${['intro', 'work', 'live', 'projects', 'wins'].map(s => `<li><a href="#${s}">${s}</a></li>`).join('')}</ul></nav>
 </main>` });
@@ -91,7 +89,7 @@ const project = p => page({ r: '../../', path: `projects/${p.slug}/`, cls: 'post
 <article><p class="meta">${p.year}${p.badge ? ` &nbsp; ${p.badge}` : ''}</p><h1>${p.title}</h1><p class="sub">${p.sub}</p>
 <div class="bar"><ul class="tags">${p.tags.map(t => `<li>${t}</li>`).join('')}</ul><button class="share" aria-label="Share this page">${icon(I.share)}</button><span class="said" role="status"></span></div>
 ${p.shot ? `<img class="hero" src="../../shots/${p.shot}.jpg" alt="Screenshot of the ${p.title} site" width="760" height="475">` : `<div class="hero art"><canvas data-thumb="${p.slug}" width="52" height="42" aria-hidden="true"></canvas></div>`}
-${p.body}<p class="links"><a href="${p.repo}" ${ext}>Source on GitHub</a>${p.demo ? `<a href="${p.demo}" ${ext}>Live demo</a>` : ''}</p></article></main>` });
+${p.body}<p class="links">${p.repo ? `<a href="${p.repo}" ${ext}>Source on GitHub</a>` : ''}${p.demo ? `<a href="${p.demo}" ${ext}>Live demo</a>` : ''}</p></article></main>` });
 
 const lost = page({ r: site === 'http://localhost:4321' ? '/' : `${site}/`, path: '404', cls: 'post', title: 'Page not found', description: 'This page does not exist.', body: `<main id="main"><article><h1>Nothing here</h1><p class="sub">That address doesn't match a page on this site.</p><p class="links"><a href="${site}/">Go to the home page</a></p></article></main>` });
 

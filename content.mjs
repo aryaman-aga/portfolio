@@ -41,35 +41,23 @@ export const projects = [
 <h2>What it does</h2><ul><li>Accounts with token-based authentication.</li><li>Custom aliases, link expiry and a QR code for every link.</li><li>Click analytics per link.</li></ul>
 <h2>What happens on a redirect</h2><p>Each redirect checks <b>Redis</b> first and only falls back to MongoDB on a miss, which keeps database reads down. <b>Rate limiting</b>, also in Redis, protects the service when someone gets enthusiastic.</p>
 <p>The React app runs on Vercel and the Flask API on Render.</p>` },
+  { slug: 'oncall', name: 'on-call agent', title: 'On-Call Agent', year: '2026', line: 'investigates production incidents before you do',
+    sub: 'A multi-agent system that triages incidents and looks for the root cause', tags: ['Python', 'Google ADK 2.0', 'Pydantic', 'FastMCP', 'Claude Sonnet'],
+    body: `<p>When something breaks in production, the clues are spread across logs, databases and dashboards. This system sends a team of AI agents to collect them and work out what went wrong.</p>
+<h2>How it works</h2><ul><li>Agents look through <b>logs, databases, monitoring systems and past incidents</b> to triage the problem and find its root cause.</li><li>A graph-based workflow engine runs them <b>in parallel</b>, then brings their evidence together.</li><li>Each conclusion is checked against a <b>confidence score</b>. When the evidence is thin, it hands over to a human.</li></ul>
+<p>I built it at Freecharge, so the code isn't public.</p>` },
   { slug: 'robusthft', name: 'robusthft', title: 'RobustHFT-AgentLab', year: '2026', line: 'defends ai trading agents from fake news',
     sub: 'A defense against misinformation for LLM trading agents, and a fair way to measure it', tags: ['Python', 'LLM Agents', 'Security', 'Statistics'], repo: gh('RobustHFT-AgentLab'),
     body: `<p>An AI trading agent reads the news to decide whether to buy, sell or hold. Slip it subtly edited news and you can change its trades. An attacker controls what the agent <em>reads</em>, but not what the market <em>does</em>, so this defense checks each story against prices and trusts it less when the two disagree.</p>
 <h2>What it found</h2><p>Across 100 simulated markets, the misinformation alone flipped <b>15.7%</b> of decisions with no defense and <b>7.7%</b> with it. The defense has a price: return in a clean market fell from 8.0% to 3.0%.</p>
 <h2>Measuring it fairly</h2><ul><li>Harmless paraphrases are injected as a placebo, because decisions flip just from the news pool changing.</li><li>One recorded attack is replayed against every defense, so they all face the same thing.</li><li>Tests change future prices and check that earlier decisions stay identical.</li></ul>
 <p>This is my B.Tech project. It builds on AutoRedTrader (Liu et al., 2026). Everything runs offline, on synthetic news about a made-up company, with no live trading.</p>` },
-  { slug: 'mediconnect', name: 'mediconnect', title: 'MediConnect', year: '2026', line: 'books doctor appointments without double-booking',
-    sub: 'Appointment booking with separate patient and doctor dashboards', tags: ['Java', 'Spring Boot', 'React', 'MongoDB'], repo: gh('mediconnect'),
-    body: `<p>Patients find a doctor and book a slot. Doctors see their day and update it. Each side gets its own dashboard and only the actions that belong to it.</p>
-<h2>Under the hood</h2><ul><li>Java 21 and <b>Spring Boot</b>, with Spring Security and stateless, role-based JWT authentication.</li><li>Duplicate slots are detected at booking time.</li><li>Notifications with read and unread state.</li><li>Tests run against an embedded MongoDB and cover auth, doctors and appointments.</li></ul>` },
-  { slug: 'medxai', name: 'medxai', title: 'MedXAI', year: '2026', line: 'shows which part of a scan drove the diagnosis',
-    sub: 'Medical image diagnosis that explains itself', tags: ['PyTorch', 'Flask', 'React', 'Explainable AI'], repo: gh('hns'),
-    body: `<p>A model that says "pneumonia" is not much use to a doctor who can't see why. MedXAI pairs each prediction with two views of the evidence.</p>
-<h2>Two levels of explanation</h2><ul><li><b>Grad-CAM</b> highlights the region of the scan that mattered.</li><li><b>Integrated Gradients</b> shows it pixel by pixel.</li></ul>
-<p>The classifier is an SE-ResNet-18 trained on chest X-ray and breast ultrasound sets from MedMNIST. Doctors and patients get different screens, and a local language model turns the result into plain words.</p>
-<p>Built with Kanik Chawla and Sparsh Kalia at NSUT. It is a research project, not a medical device.</p>` },
-  { slug: 'safeornot', name: 'safeornot', title: 'SafeOrNot', year: '2025', line: 'flags unsafe text in english, hindi and hinglish',
-    sub: 'Text safety detection built for how India actually types', tags: ['Python', 'BERT', 'FastAPI', 'NLP'], repo: gh('safeornot'),
-    body: `<p>Most moderation tools stumble on Hinglish. SafeOrNot was trained for it, slang and subtle harassment included.</p>
-<h2>Two passes</h2><ol><li>A word list catches explicit profanity straight away.</li><li>Everything else goes to a <b>fine-tuned BERT model</b> that reads the context, so two sentences with the same shape can get different answers.</li></ol>
-<p>It is served through FastAPI. The training data is a synthetic set of 10,000 English, Hindi and Hinglish samples.</p>` },
-];
-
-export const more = [
-  ['fs-platform', gh('fs-platform'), 'prepares and reviews ind as financial statements'],
-  ['half-said', gh('half-said'), 'talk once, and the form and the email are done'],
-  ['jobs24x7', gh('jobs24x'), 'a job and hackathon board for india'],
-  ['tarnwald', gh('Froza_Nsut'), 'an open-world driving game in the browser'],
-  ['sorting visualizer', 'https://aryaman-aga.github.io/Sorting_techniques/', 'six sorting algorithms, step by step'],
+  { slug: 'halfsaid', name: 'half-said', title: 'Half-Said', year: '2026', line: 'talk once, and the form and the email are done',
+    sub: 'Speak the answers and a photographed paper form fills itself in', tags: ['JavaScript', 'Node.js', 'Sarvam', 'Speech', 'LLM'], repo: gh('half-said'), demo: 'https://halfsaid.onrender.com', shot: 'half-said',
+    body: `<p>Photograph a paper form and say the answers. It fills in while you talk. In the same breath, say who should get it, and the email is written with the form attached.</p>
+<h2>How it works</h2><ul><li><b>It reads while you talk.</b> About once a second, a language model gets the words since your last pause and returns only what changed.</li><li><b>Corrections need no undo.</b> "Ravi, no wait, Priya" simply ends as Priya.</li><li><b>You press send.</b> It opens Gmail, your mail app or your calendar. The app never sends anything itself.</li></ul>
+<h2>Your data</h2><p>The photo of the blank form and your speech go to Sarvam's models. The filled page never leaves your browser.</p>
+<p>Made for the Sarvam Year-End Hackathon. Powered by Sarvam, not made by Sarvam. If nobody has used the demo for a while, it takes about a minute to wake up.</p>` },
 ];
 
 export const wins = [

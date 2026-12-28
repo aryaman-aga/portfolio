@@ -8,7 +8,7 @@
 *, ::before, ::after { box-sizing: border-box; }
 html { background: var(--bg); -webkit-text-size-adjust: 100%; }
 html.ready { scroll-behavior: smooth; }
-html:has(.home) { scroll-snap-type: y proximity; }
+html:has(.home) { scroll-snap-type: y mandatory; }
 body { margin: 0; color: var(--text); font: 400 16px/1.6 var(--serif); font-optical-sizing: auto; text-wrap: pretty; }
 /* paper grain */
 body::before { content: ''; position: fixed; inset: 0; z-index: 5; pointer-events: none; opacity: .05; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
@@ -34,7 +34,8 @@ canvas { image-rendering: pixelated; display: block; }
 /* home */
 .banner { position: fixed; inset: 0 0 auto; height: calc(var(--banner) + 22px); z-index: 2; overflow: hidden; pointer-events: none; background: linear-gradient(var(--bg) 84%, transparent); }
 .banner canvas { position: absolute; left: 50%; translate: -50%; }
-.home section { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--banner) + 24px) 0 84px; scroll-snap-align: start; }
+.home section { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--banner) + 24px) 0 84px; scroll-snap-align: start; scroll-snap-stop: always; }
+.home footer { scroll-snap-align: end; }
 .home section > h2 { margin-bottom: 28px; }
 #intro { gap: 34px; color: var(--soft); }
 #intro p { margin: 0; }
@@ -72,9 +73,6 @@ canvas { image-rendering: pixelated; display: block; }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 28px; }
 .grid a { display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: center; text-decoration: none; line-height: 1.5; }
 .grid canvas { width: 112px; height: auto; } .grid a > span > span { display: block; }
-.others { margin-top: 28px; color: var(--soft); font-size: .9rem; } .others summary { cursor: pointer; color: var(--dim); width: fit-content; list-style: none; }
-.others summary::before { content: ''; display: inline-block; border: 4px solid transparent; border-left: 7px solid; border-right: 0; margin-right: 7px; } .others[open] summary::before { rotate: 90deg; }
-.others ul { margin-top: 10px; display: grid; gap: 4px; }
 
 .wins li { display: grid; grid-template-columns: 84px 44px 1fr; align-items: baseline; padding: 9px 0; }
 .wins li > :last-child { position: relative; text-decoration: none; padding-left: 0; } .wins a:hover { text-decoration: underline; }
@@ -124,3 +122,9 @@ dialog::backdrop { background: color-mix(in srgb, var(--bg) 70%, transparent); b
 }
 @media (prefers-reduced-motion: reduce) { html.ready { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; } @view-transition { navigation: none; } }
 @media (prefers-reduced-motion: no-preference) { .home #intro > * { animation: arrive .7s both; } .home #intro > :nth-child(2) { animation-delay: .12s; } .home #intro > :nth-child(3) { animation-delay: .24s; } @keyframes arrive { from { opacity: 0; } } }
+/* Sections fade with the scroll itself, on the compositor. */
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .home section { animation: come linear backwards, leave linear forwards; animation-timeline: view(), view(); animation-range: entry 45% entry 95%, exit 5% exit 55%; }
+  .home #wins { animation-name: come, none; }
+  @keyframes come { from { opacity: 0; } } @keyframes leave { to { opacity: 0; } }
+} }
