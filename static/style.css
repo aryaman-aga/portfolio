@@ -38,8 +38,9 @@ canvas { image-rendering: pixelated; display: block; }
 .home footer { scroll-snap-align: end; }
 .home section > h2 { margin-bottom: 28px; }
 #intro { gap: 34px; color: var(--soft); }
-#intro p { margin: 0; }
-#intro .place { margin-top: 3px; }
+#intro h1 { color: var(--text); font-size: clamp(2rem, 10.4vw, 3.25rem); font-weight: 500; line-height: 1.08; letter-spacing: -.022em; }
+#intro p { margin: 0; } #intro p + p:not(.reach) { margin-top: -14px; }
+#intro .place { margin-top: 12px; }
 #intro a { color: var(--text); font-weight: 500; }
 .clock { color: var(--dim); font-variant-numeric: tabular-nums; }
 #intro .reach { color: var(--dim); } .reach a { text-decoration: none; }
@@ -120,8 +121,9 @@ dialog::backdrop { background: color-mix(in srgb, var(--bg) 70%, transparent); b
   .home section > h2 small { display: block; margin: 4px 0 0; }
   .sections li + li::before { margin: 0 7px; } #cmd { font-size: 16px; } .foot { padding-right: 0; }
 }
+@media (max-width: 350px) { .sections li + li::before { margin: 0 4px; } }
 @media (prefers-reduced-motion: reduce) { html.ready { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; } @view-transition { navigation: none; } }
-@media (prefers-reduced-motion: no-preference) { .home #intro > * { animation: arrive .7s both; } .home #intro > :nth-child(2) { animation-delay: .12s; } .home #intro > :nth-child(3) { animation-delay: .24s; } @keyframes arrive { from { opacity: 0; } } }
+@media (prefers-reduced-motion: no-preference) { .home #intro > * { animation: arrive .7s both; } .home #intro > :nth-child(2) { animation-delay: .12s; } .home #intro > :nth-child(3) { animation-delay: .24s; } .home #intro > :nth-child(4) { animation-delay: .36s; } @keyframes arrive { from { opacity: 0; } } }
 /* Sections fade with the scroll itself, on the compositor. */
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   .home section { animation: come linear backwards, leave linear forwards; animation-timeline: view(), view(); animation-range: entry 45% entry 95%, exit 5% exit 55%; }
