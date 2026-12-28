@@ -1,5 +1,5 @@
 :root {
-  --bg: #201e1b; /* reads as #24221f under the paper grain */ --text: #f1ede4; --soft: #bbb5a8; --dim: #a09a8e; --edge: #47443d; --raise: #2f2c28;
+  --bg: #181613; /* reads as #1c1a17 under the paper grain */ --text: #f1ede4; --soft: #bbb5a8; --dim: #a09a8e; --edge: #3f3c35; --raise: #272420;
   --banner: 160px; --serif: Literata, Georgia, 'Times New Roman', serif; --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   color-scheme: dark;
 }
