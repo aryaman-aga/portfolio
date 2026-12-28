@@ -5,6 +5,7 @@
 }
 [data-theme=light] { --bg: #fbfaf7; --text: #1a1a1a; --soft: #55524c; --dim: #6f6b63; --edge: #dcd8ce; --raise: #fff; color-scheme: light; }
 @view-transition { navigation: auto; }
+.theming::view-transition-old(root), .theming::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 *, ::before, ::after { box-sizing: border-box; }
 html { background: var(--bg); -webkit-text-size-adjust: 100%; }
 html.ready { scroll-behavior: smooth; }
@@ -80,6 +81,18 @@ canvas { image-rendering: pixelated; display: block; }
 .wins { --dot: #e3a74d; } .group { font-size: .85rem; } .value { color: var(--dim); font-size: .85rem; font-variant-numeric: tabular-nums; }
 .wins li > :last-child { margin-left: 22px; } .wins li > :last-child::before { content: ''; position: absolute; left: -16px; top: .72em; width: 3px; height: 3px; background: var(--dot); }
 
+.pad { border: 1px solid var(--edge); border-radius: 6px; background: var(--raise); overflow: hidden; -webkit-user-select: none; user-select: none; }
+.sheet { position: relative; height: clamp(130px, 34svh, 270px); overflow: hidden; background: var(--bg); border-bottom: 1px solid var(--edge); }
+.page { position: absolute; left: 0; top: 0; transform-origin: 0 0; touch-action: none; cursor: crosshair; } .page.packed { background: var(--raise); box-shadow: 0 0 0 10px var(--dim); }
+.courier { position: absolute; left: 0; bottom: 8px; width: 72px; height: 48px; } .courier[hidden] { display: none; }
+.note { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; color: var(--dim); pointer-events: none; }
+.tray { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; padding: 0 12px; }
+.tray > div { display: flex; align-items: center; } .tray .px { width: 16px; } .tray button:disabled { opacity: .35; cursor: default; }
+.tray .tools { height: 56px; overflow: clip; padding: 0 2px; align-items: flex-start; } .tools button { padding: 0 4px; translate: 0 18px; transition: translate .2s cubic-bezier(.3, 1.4, .6, 1); } .tools button:hover { translate: 0 12px; } .tools [aria-pressed=true] { translate: 0 4px !important; } .tools canvas { width: 27px; height: 66px; }
+.tools :focus-visible { outline-offset: -3px; }
+.colours button { padding: 10px 4px; border-bottom: 2px solid transparent; } .colours [aria-pressed=true] { border-color: var(--text); } .colours canvas { width: 21px; height: 21px; }
+.acts { gap: 4px; font-size: .85rem; color: var(--soft); } .acts button { min-width: 36px; min-height: 44px; } .acts button:not(:disabled):hover { color: var(--text); } .acts [data-do=clear] { padding: 0 8px; } .acts [data-do=send] { padding: 0 4px; color: var(--text); font-weight: 600; }
+
 .sections { position: sticky; bottom: 0; z-index: 3; padding: 26px 0 calc(26px + env(safe-area-inset-bottom)); font-size: .85rem; background: linear-gradient(transparent, var(--bg) 40%); }
 .sections ul { display: flex; } .sections li + li::before { content: '·'; margin: 0 10px; color: var(--dim); }
 .sections a { color: var(--dim); text-decoration: none; padding: 6px 0; } .sections a:hover, .sections [aria-current] { color: var(--text); } .sections [aria-current] { font-weight: 500; }
@@ -119,16 +132,17 @@ dialog::backdrop { background: color-mix(in srgb, var(--bg) 70%, transparent); b
   .cards { gap: 14px; } .cards a { grid-template-columns: 129px 1fr; gap: 16px; } .cards strong { font-size: 1rem; line-height: 1.4; }
   .grid { gap: 18px 20px; } .grid a { grid-template-columns: 1fr; gap: 6px; align-items: start; font-size: .92rem; } .grid li { min-width: 0; }
   .home section > h2 small { display: block; margin: 4px 0 0; }
+  .acts { flex: 1 0 100%; border-top: 1px solid var(--edge); } .acts [data-do=send] { margin-left: auto; }
   .sections li + li::before { margin: 0 7px; } #cmd { font-size: 16px; } .foot { padding-right: 0; }
 }
-/* Phones, either way up: the banner stays at the top of the page and scrolls away with it. */
-@media (max-width: 640px), (max-height: 500px) and (pointer: coarse) { .banner { position: absolute; } .home section + section { padding-top: 40px; } }
+/* Phones, either way up: a smaller banner. art.js reads this height to pick its pixel size. */
+@media (max-width: 640px), (max-height: 500px) and (pointer: coarse) { :root { --banner: 88px; } }
 @media (max-width: 350px) { .sections li + li::before { margin: 0 4px; } }
 @media (prefers-reduced-motion: reduce) { html.ready { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; } @view-transition { navigation: none; } }
 @media (prefers-reduced-motion: no-preference) { .home #intro > * { animation: arrive .7s both; } .home #intro > :nth-child(2) { animation-delay: .12s; } .home #intro > :nth-child(3) { animation-delay: .24s; } .home #intro > :nth-child(4) { animation-delay: .36s; } @keyframes arrive { from { opacity: 0; } } }
 /* Sections fade with the scroll itself, on the compositor. */
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   .home section { animation: come linear backwards, leave linear forwards; animation-timeline: view(), view(); animation-range: entry 45% entry 95%, exit 5% exit 55%; }
-  .home #wins { animation-name: come, none; }
+  .home section:last-of-type { animation-name: come, none; }
   @keyframes come { from { opacity: 0; } } @keyframes leave { to { opacity: 0; } }
 } }

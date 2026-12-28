@@ -1,4 +1,5 @@
 import { banner, cat, motion, plant, reduced, thumbnails } from './art.js';
+import { doodle } from './doodle.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const { index, term } = JSON.parse($('#data').textContent);
@@ -9,18 +10,26 @@ thumbnails();
 // theme
 const tint = () => { $('meta[name=theme-color]').content = getComputedStyle(document.documentElement).backgroundColor; };
 tint(); redraws.push(tint);
-$('.theme').onclick = () => {
+const flip = () => {
   const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
   document.documentElement.dataset.theme = next;
   try { localStorage.theme = next; } catch { /* storage blocked: the choice lasts for this page */ }
   redraws.forEach(f => f());
 };
+// The new theme spreads out from the button. Browsers without view transitions just switch.
+let spreading;
+$('.theme').onclick = e => {
+  if (!document.startViewTransition || reduced.matches || motion.off) return flip();
+  const page = document.documentElement, b = e.currentTarget.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+  const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  page.classList.add('theming'); const turn = spreading = document.startViewTransition(flip);
+  turn.ready.then(() => page.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] }, { duration: 750, easing: 'cubic-bezier(.45, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+  turn.finished.finally(() => { if (spreading === turn) page.classList.remove('theming'); });
+};
 
 // home: banner, clock, plant and the cat that follows you down the page
 if ($('.home')) {
   const art = banner($('.banner canvas')); redraws.push(art.render);
-  // On phones the banner scrolls away with the intro, so it keeps the intro's scene.
-  const scene = id => art.show(getComputedStyle($('.banner')).position === 'fixed' ? id : 'intro');
   const time = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' });
   const tick = () => { $('.clock').textContent = `${time.format()} IST`; }; tick(); setInterval(tick, 10000);
 
@@ -50,16 +59,17 @@ if ($('.home')) {
   const go = id => {
     if (at === id) return; const first = at === null; at = id;
     $$('a', nav).forEach(a => a.hash === `#${id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-    to = place($(`a[href="#${id}"]`, nav)); scene(id);
+    to = place($(`a[href="#${id}"]`, nav)); art.show(id);
     if (first || still()) jump(); else if (!frame) { last = performance.now(); frame = requestAnimationFrame(walk); }
   };
   setInterval(() => { if (document.hidden || still() || frame) return; zzz = (zzz + 1) % 4; pose(); }, 640);
   redraws.push(pose);
   $('.motion').onclick = e => { motion.off = !motion.off; jump(); e.target.textContent = motion.off ? 'Play motion' : 'Pause motion'; };
-  const sections = $$('.home section');
+  redraws.push(doodle($('.pad')));
+  const sections = $$('.home section').filter(s => $(`a[href="#${s.id}"]`, nav)); // the doodle pad is a surprise, so the cat stays on Wins
   const spot = () => { const mid = innerHeight / 2; go(sections.findLast(s => s.getBoundingClientRect().top <= mid)?.id ?? 'intro'); };
   addEventListener('scroll', spot, { passive: true }); spot();
-  const settle = () => { scene(at); to = place($('[aria-current]', nav)); if (!frame) jump(); };
+  const settle = () => { to = place($('[aria-current]', nav)); if (!frame) jump(); };
   addEventListener('resize', settle); document.fonts?.ready.then(settle);
 }
 

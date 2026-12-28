@@ -28,6 +28,8 @@ const I = {
   share: ['....o....', '...ooo...', '..o.o.o..', '....o....', 'o...o...o', 'o...o...o', 'o.......o', 'ooooooooo'],
   sun: ['....o....', '.o.....o.', '...ooo...', '..ooooo..', 'o.ooooo.o', '..ooooo..', '...ooo...', '.o.....o.', '....o....'],
   moon: ['...ooo...', '..ooo..o.', '.ooo..ooo', '.ooo...o.', '.ooo.....', '.oooo....', '..oooooo.', '...oooo..', '.........'],
+  undo: ['..o......', '.oo......', 'ooooooo..', '.oo....o.', '..o....o.', '.......o.', '..ooooo..'],
+  redo: ['......o..', '......oo.', '..ooooooo', '.o....oo.', '.o....o..', '.o.......', '..ooooo..'],
   commit: ['.........', '...ooo...', 'ooo...ooo', '...ooo...', '.........'],
   close: ['o.....o', '.o...o.', '..o.o..', '...o...', '..o.o..', '.o...o.', 'o.....o'],
 };
@@ -36,7 +38,7 @@ const kbd = k => `<kbd>${k}</kbd>`;
 const mark = m => `<span class="tile letter" aria-hidden="true">${m}</span>`;
 
 const index = r => [
-  ...['Home:#intro', 'Work:#work', 'Live:#live', 'Projects:#projects', 'Wins:#wins'].map(s => { const [t, h] = s.split(':'); return { t, k: 'Section', u: r + h }; }),
+  ...['Home:#intro', 'Work:#work', 'Live:#live', 'Projects:#projects', 'Wins:#wins', 'Doodle:#doodle'].map(s => { const [t, h] = s.split(':'); return { t, k: 'Section', u: r + h }; }),
   ...projects.map(p => ({ t: p.title, k: `Project · ${p.year}`, u: `${r}projects/${p.slug}/` })),
 ];
 const terminalData = { me, skills, sections: ['work', 'live', 'projects', 'wins'], projects: projects.map(p => [p.slug, p.line]), work: work.map(w => [w.when, w.name, w.role]), wins: wins.map(w => [w[1], w[2]]) };
@@ -82,6 +84,11 @@ const home = page({ r: './', path: '', cls: 'home', title: `${me.name}'s Corner`
 <section id="live"><h2>Live</h2><ul class="cards">${live.map(l => `<li><a href="${l.url}" ${ext}><canvas data-thumb="${l.art}" width="86" height="54" aria-hidden="true"></canvas><span><strong><b>${l.name}</b>${l.host}</strong><span>${l.line}</span></span></a></li>`).join('')}</ul></section>
 <section id="projects"><h2>Projects <small>Backend, AI agents and a bit of security</small></h2><ul class="grid">${projects.map(p => `<li><a href="projects/${p.slug}/"><canvas data-thumb="${p.slug}" width="52" height="42" aria-hidden="true"></canvas><span><b>${p.name}</b>${p.badge ? ` <small>${p.badge}</small>` : ''}<span>${p.line}</span></span></a></li>`).join('')}</ul></section>
 <section id="wins"><h2>Wins</h2><ol class="wins">${wins.map(([g, v, t, u]) => `<li><span class="group">${g}</span><span class="value">${v}</span>${u ? `<a href="${u}"${u.startsWith('http') ? ` ${ext}` : ''}>${t}</a>` : `<span>${t}</span>`}</li>`).join('')}</ol></section>
+<section id="doodle"><h2>Leave me a doodle</h2><div class="pad">
+<div class="sheet"><canvas class="page" role="img" aria-label="Doodle pad, draw with a mouse or finger"></canvas><canvas class="courier" aria-hidden="true" hidden></canvas><p class="note" role="status">Draw something here</p></div>
+<div class="tray"><div class="tools" role="group" aria-label="Tools">${['Pencil', 'Marker', 'Spray', 'Eraser'].map(t => `<button data-tool="${t.toLowerCase()}" aria-label="${t}" title="${t}"><canvas></canvas></button>`).join('')}</div>
+<div class="colours" role="group" aria-label="Colours">${['Coral', 'Gold', 'Green', 'Blue', 'Pink'].map(c => `<button data-colour="${c.toLowerCase()}" aria-label="${c}" title="${c}"><canvas></canvas></button>`).join('')}</div>
+<div class="acts"><button data-do="undo" aria-label="Undo" title="Undo">${icon(I.undo)}</button><button data-do="redo" aria-label="Redo" title="Redo">${icon(I.redo)}</button><button data-do="clear">Clear</button><button data-do="send">Send</button></div></div></div></section>
 <nav class="sections" aria-label="Sections"><canvas class="cat" aria-hidden="true"></canvas><ul>${['intro', 'work', 'live', 'projects', 'wins'].map(s => `<li><a href="#${s}">${s[0].toUpperCase() + s.slice(1)}</a></li>`).join('')}</ul></nav>
 </main>` });
 

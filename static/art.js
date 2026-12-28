@@ -100,7 +100,7 @@ const SCENES = {
       g.fill(GOLD, (u, y) => y < 43 ? 0 : 0.7 * (1 - Math.abs(u - 46) / (6 + (y - 42) * 1.3)));
         g.dissolve(41); person(g, -4, 45); person(g, 2, 45, BLUE);
     },
-    live(g, t) { for (let i = 0; i < 6; i++) { const u = ((t * 2.2 + i * 13 + hash(i) * 9) % 460) - 230; bird(g, u, 6 + hash(i, 2) * 9 + Math.sin(t / 2 + i), (t * 4 + i | 0) % 2); } },
+    live(g, t) { for (let i = 0; i < 6; i++) { const u = ((t * 2.2 + 40 + i * 13 + hash(i) * 9) % (g.w + 32)) - g.w / 2 - 16; bird(g, u, 6 + hash(i, 2) * 9 + Math.sin(t / 2 + i), (t * 4 + i | 0) % 2); } },
   },
   // Blue hour over a city, with a metro crossing the river.
   work: {
@@ -123,7 +123,7 @@ const SCENES = {
       g.dissolve(45);
     },
     live(g, t) {
-      const u = 250 - (t * 13) % 640;
+      const u = g.w / 2 + 36 - (t * 13) % (g.w + 212); // loops just past the edges, so a phone never waits for the train
       for (let k = 0; k < 4; k++) { g.rect(u + k * 15, 38, 14, 5, CREAM); g.rect(u + k * 15, 41, 14, 1, CORAL); for (let i = 1; i < 13; i += 4) g.rect(u + k * 15 + i, 39, 3, 2, BLUE); }
       if ((t | 0) % 2) g.px(-28, 0, CORAL);
     },
@@ -292,7 +292,7 @@ const CAT_KEY = { o: GOLD, d: CORAL, c: CORAL, x: INK };
 
 export { Grid, SCENES, THUMBS, CAT, CAT_KEY, dither, hash, reduced, INK, CREAM, CORAL, PINK, GOLD, BLUE, GREEN, LINE };
 
-const paintCanvas = (canvas, g) => { canvas.width = g.w; canvas.height = g.h; g.paint(canvas.getContext('2d')); };
+export const paintCanvas = (canvas, g) => { canvas.width = g.w; canvas.height = g.h; g.paint(canvas.getContext('2d')); };
 
 export function thumbnails() {
   for (const c of document.querySelectorAll('canvas[data-thumb]')) { const g = new Grid(c.width, c.height); THUMBS[c.dataset.thumb](g); paintCanvas(c, g); }
@@ -338,7 +338,9 @@ export function banner(canvas) {
   // Drawing a scene takes tens of milliseconds, so do them all while idle and never mid-scroll.
   const prepare = () => { const next = Object.keys(SCENES).find(n => !cache[n]); if (next) idle(() => { still(next); prepare(); }); };
   const size = () => {
-    const cell = devicePixelRatio >= 2 ? 2.5 : 3, w = Math.ceil(innerWidth / cell / 2) * 2;
+    // Phones get a shorter banner: smaller pixels, still a whole number of screen pixels each.
+    const small = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--banner')) < 100;
+    const cell = small ? Math.max(1, Math.floor(1.5 * devicePixelRatio) / devicePixelRatio) : devicePixelRatio >= 2 ? 2.5 : 3, w = Math.ceil(innerWidth / cell / 2) * 2;
     if (canvas.width === w && canvas.height === HEIGHT) return;
     canvas.width = w; canvas.height = HEIGHT; canvas.style.width = w * cell + 'px'; canvas.style.height = HEIGHT * cell + 'px';
     cache = {}; from = shown = null; prepare();
@@ -351,7 +353,7 @@ export function banner(canvas) {
     if (from && mix < 1) g.blend(from, mix); else from = null;
     g.paint(ctx); shown = g;
   };
-  const loop = time => { if (!reduced.matches && !motion.off && time - last > 30 && canvas.getBoundingClientRect().bottom > 0) { last = time; render(); } requestAnimationFrame(loop); };
+  const loop = time => { if (!reduced.matches && !motion.off && time - last > 30) { last = time; render(); } requestAnimationFrame(loop); };
   size(); requestAnimationFrame(loop);
   addEventListener('resize', () => { size(); render(); });
   // Dissolve from whatever is on screen, even if that is itself half way through a dissolve.
