@@ -22,9 +22,9 @@ export const work = [
 ];
 
 export const live = [
-  { shot: 'resonanze', name: 'resonanze', host: '.netlify.app', url: 'https://resonanze.netlify.app/', line: 'a vocal health check from a 5-second clip' },
-  { shot: 'sniplink', name: 'sniplink', host: ' on vercel.app', url: 'https://url-shortner-six-phi.vercel.app/login', line: 'short links with qr codes and click stats' },
-  { shot: 'half-said', name: 'halfsaid', host: '.onrender.com', url: 'https://halfsaid.onrender.com', line: 'say it once, and the paper form fills itself in' },
+  { name: 'resonanze', host: '.netlify.app', url: 'https://resonanze.netlify.app/', line: 'a vocal health check from a 5-second clip' },
+  { name: 'sniplink', host: ' on vercel.app', url: 'https://url-shortner-six-phi.vercel.app/login', line: 'short links with qr codes and click stats' },
+  { name: 'halfsaid', host: '.onrender.com', url: 'https://halfsaid.onrender.com', line: 'say it once, and the paper form fills itself in' },
 ];
 
 export const projects = [

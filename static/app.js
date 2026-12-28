@@ -1,10 +1,10 @@
-import { banner, cat, ditherMask, motion, plant, reduced, thumbnails } from './art.js';
+import { banner, cat, motion, plant, reduced, thumbnails } from './art.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const { index, term } = JSON.parse($('#data').textContent);
 const root = document.body.dataset.root;
 const redraws = [thumbnails];
-ditherMask(); thumbnails();
+thumbnails();
 
 // theme
 const tint = () => { $('meta[name=theme-color]').content = getComputedStyle(document.documentElement).backgroundColor; };

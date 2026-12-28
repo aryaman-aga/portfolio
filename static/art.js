@@ -248,6 +248,40 @@ const THUMBS = {
     g.rect(27, 9, 21, 13, INK); g.rect(28, 10, 19, 11, CORAL); g.rect(30, 22, 5, 2, INK); g.rect(30, 21, 3, 2, CORAL);
     [2, 5, 8, 4, 7, 3].forEach((h, i) => g.rect(31 + i * 2 + (i >> 1), 16 - (h >> 1), 1, h, CREAM));
   },
+  // Wider scenes for the live list, 86 x 54 cells.
+  'live-resonanze'(g) {
+    g.rect(0, 0, 86, 54, PINK); g.glow(24, 24, 44, 34, GOLD, 1.1); g.fill(CORAL, (u, y) => (y - 26) / 34); g.disc(24, 21, 16, GOLD);
+    // Someone singing, in profile.
+    g.rect(10, 41, 24, 13, INK); g.rect(12, 39, 20, 2, INK); g.rect(12, 42, 21, 12, BLUE); g.rect(14, 40, 16, 2, BLUE);
+    g.disc(20, 20, 11, INK); g.rect(9, 20, 9, 15, INK); g.rect(18, 32, 7, 9, CREAM); g.rect(18, 33, 4, 7, PINK, 0.6);
+    g.disc(24, 22, 9, CREAM); g.rect(24, 28, 7, 4, CREAM); g.rect(33, 21, 2, 3, CREAM); g.rect(13, 13, 9, 13, INK); g.rect(16, 11, 14, 4, INK); g.rect(18, 20, 3, 5, CREAM); g.rect(19, 21, 1, 3, PINK);
+    g.rect(28, 19, 3, 1, INK); g.rect(29, 27, 5, 3, INK); g.rect(29, 29, 3, 1, CORAL); g.rect(25, 25, 3, 2, PINK, 0.7);
+    // Their voice, as bars.
+    for (let i = 0; i < 12; i++) { const h = [3, 6, 10, 15, 9, 18, 13, 20, 11, 15, 8, 5][i]; g.rect(40 + i * 4, 28 - h, 2, h * 2, i % 3 === 1 ? CREAM : INK); }
+    g.dissolve(41);
+  },
+  'live-sniplink'(g) {
+    g.rect(0, 0, 86, 54, INK); g.fill(BLUE, (u, y) => 0.12 + y / 60); g.glow(70, 9, 20, 16, GOLD, 0.6); g.disc(70, 9, 5, GOLD); g.disc(68, 8, 1, CREAM);
+    for (let i = 0; i < 16; i++) g.px(hash(i, 1) * 86, hash(i, 2) * 20, CREAM);
+    // Click counts as a skyline.
+    [9, 14, 11, 19, 16, 25, 31].forEach((h, i) => { const u = 39 + i * 7, y = 47 - h; g.rect(u - 1, y - 1, 7, h + 9, INK); g.rect(u, y, 5, h + 8, [CORAL, GOLD, GREEN][i % 3]); for (let j = y + 2; j < 45; j += 3) { g.px(u + 1, j, INK); g.px(u + 3, j, hash(i, j) > 0.5 ? CREAM : INK); } });
+    // A QR code on a hoarding.
+    g.rect(9, 33, 2, 21, CORAL); g.rect(25, 33, 2, 21, CORAL); card(g, 6, 6, 25, 25);
+    for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) if (hash(x + 3, y + 7) > 0.52) g.px(8 + x, 8 + y, INK);
+    for (const [u, y] of [[8, 8], [22, 8], [8, 22]]) { g.rect(u - 1, y - 1, 9, 9, CREAM); g.frame(u, y, 7, 7, INK); g.rect(u + 2, y + 2, 3, 3, CORAL); }
+    g.dissolve(41);
+  },
+  'live-halfsaid'(g) {
+    g.rect(0, 0, 86, 54, GREEN); g.fill(INK, (u, y) => 0.1 + Math.hypot(u - 40, y - 20) / 130); g.glow(66, 14, 34, 26, GOLD, 0.7);
+    // The paper form, filling itself in.
+    card(g, 9, 5, 33, 48); g.rect(13, 9, 17, 2, INK); g.rect(34, 8, 5, 6, BLUE);
+    [18, 25, 32, 39].forEach((y, i) => { g.rect(13, y, 26, 1, BLUE); for (let u = 0; u < [21, 15, 24, 9][i]; u++) if (u % 6 !== 5) g.px(14 + u, y - 2 - (hash(u, i) * 2 | 0), CORAL); });
+    for (let i = 0; i < 15; i++) { g.rect(25 + i, 35 - i, 3, 2, i < 2 ? CREAM : i > 12 ? PINK : GOLD); g.px(25 + i, 36 - i, INK); } g.rect(23, 36, 2, 2, INK);
+    // What was said.
+    g.rect(49, 9, 31, 20, INK); g.rect(50, 8, 29, 22, INK); g.rect(51, 9, 27, 20, CORAL); g.rect(50, 10, 29, 18, CORAL); for (let i = 0; i < 6; i++) { g.rect(68 + i, 28 + i, 7 - i, 1, CORAL); g.px(67 + i, 28 + i, INK); g.px(75, 28 + i, INK); } g.rect(68, 28, 7, 2, CORAL);
+    [3, 7, 12, 6, 14, 9, 5, 10, 4].forEach((h, i) => g.rect(52 + i * 3, 19 - (h >> 1), 1, h, CREAM));
+    g.dissolve(41);
+  },
 };
 
 const CAT = {
@@ -262,7 +296,7 @@ export { Grid, SCENES, THUMBS, CAT, CAT_KEY, dither, hash, reduced, INK, CREAM, 
 const paintCanvas = (canvas, g) => { canvas.width = g.w; canvas.height = g.h; g.paint(canvas.getContext('2d')); };
 
 export function thumbnails() {
-  for (const c of document.querySelectorAll('canvas[data-thumb]')) { const g = new Grid(52, 42); THUMBS[c.dataset.thumb](g); paintCanvas(c, g); }
+  for (const c of document.querySelectorAll('canvas[data-thumb]')) { const g = new Grid(c.width, c.height); THUMBS[c.dataset.thumb](g); paintCanvas(c, g); }
 }
 
 export function cat(canvas, pose, zzz = 0) {
@@ -283,12 +317,6 @@ export function plant(canvas, rowYs, height, cell) {
   canvas.style.height = g.h * cell + 'px'; paintCanvas(canvas, g);
 }
 
-// A CSS mask that frays the bottom edge of the screenshots.
-export function ditherMask() {
-  const c = document.createElement('canvas'), cell = 5, w = 86, h = 54; c.width = w * cell; c.height = h * cell; const x = c.getContext('2d');
-  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (j < 44 || dither(i, j, 3) > (j - 43) / 11) x.fillRect(i * cell, j * cell, cell, cell);
-  document.documentElement.style.setProperty('--fray', `url(${c.toDataURL()})`);
-}
 
 // The banner: dissolves between scenes and keeps the moving parts going at about 30 frames a second.
 export function banner(canvas) {

@@ -65,7 +65,7 @@ canvas { image-rendering: pixelated; display: block; }
 
 .cards { display: grid; gap: 4px; }
 .cards a { display: grid; grid-template-columns: 215px 1fr; gap: 28px; align-items: center; text-decoration: none; }
-.cards img { width: 100%; height: auto; aspect-ratio: 1.6; object-fit: cover; border-radius: 4px 4px 0 0; -webkit-mask: var(--fray) 0 0 / 100% 100%; mask: var(--fray) 0 0 / 100% 100%; image-rendering: auto; }
+.cards canvas { width: 100%; height: auto; }
 .cards strong { display: block; font-size: 1.15rem; font-weight: 400; color: var(--dim); } .cards a > span > span, .grid a > span > span { color: var(--soft); }
 .cards a:hover b, .grid a:hover b { text-decoration: underline 1px; text-underline-offset: 4px; }
 
@@ -115,7 +115,7 @@ dialog::backdrop { background: color-mix(in srgb, var(--bg) 70%, transparent); b
 @media (max-width: 640px) {
   .home section > h2 { margin-bottom: 20px; }
   .timeline summary, .timeline .summary { grid-template-columns: 78px 29px 1fr; } .plant { left: 36px; } .more { padding-left: 107px; }
-  .cards { gap: 14px; } .cards a { grid-template-columns: 128px 1fr; gap: 16px; } .cards strong { font-size: 1rem; line-height: 1.4; }
+  .cards { gap: 14px; } .cards a { grid-template-columns: 129px 1fr; gap: 16px; } .cards strong { font-size: 1rem; line-height: 1.4; }
   .grid { gap: 18px 20px; } .grid a { grid-template-columns: 1fr; gap: 6px; align-items: start; font-size: .92rem; } .grid li { min-width: 0; }
   .home section > h2 small { display: block; margin: 4px 0 0; }
   .sections li + li::before { margin: 0 7px; } #cmd { font-size: 16px; } .foot { padding-right: 0; }
