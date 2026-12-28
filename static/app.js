@@ -20,7 +20,7 @@ $('.theme').onclick = () => {
 if ($('.home')) {
   const art = banner($('.banner canvas')); redraws.push(art.render);
   const time = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' });
-  const tick = () => { $('.clock').textContent = `${time.format()} ist`; }; tick(); setInterval(tick, 10000);
+  const tick = () => { $('.clock').textContent = `${time.format()} IST`; }; tick(); setInterval(tick, 10000);
 
   const list = $('.timeline > ol'), stem = $('.plant');
   const grow = () => { const top = list.getBoundingClientRect().top; plant(stem, $$('.when', list).map(w => { const r = w.getBoundingClientRect(); return r.top - top + r.height / 2; }), list.offsetHeight, 2.2); };
@@ -38,7 +38,7 @@ if ($('.home')) {
   };
   setInterval(() => { if (document.hidden || reduced.matches || motion.off) return; step++; if (walking > 0 || step % 4 === 0) { walking--; pose(); } }, 160);
   redraws.push(pose);
-  $('.motion').onclick = e => { motion.off = !motion.off; walking = 0; pose(); e.target.textContent = motion.off ? 'play motion' : 'pause motion'; };
+  $('.motion').onclick = e => { motion.off = !motion.off; walking = 0; pose(); e.target.textContent = motion.off ? 'Play motion' : 'Pause motion'; };
   const sections = $$('.home section');
   const spot = () => { const mid = innerHeight / 2; go(sections.findLast(s => s.getBoundingClientRect().top <= mid)?.id ?? 'intro'); };
   addEventListener('scroll', spot, { passive: true }); spot();
@@ -54,8 +54,8 @@ const share = $('.share'), said = $('.said');
 if (share) share.onclick = async () => {
   try {
     if (navigator.share) return await navigator.share({ title: document.title, url: location.href });
-    await navigator.clipboard.writeText(location.href); said.textContent = 'link copied';
-  } catch (e) { if (e.name === 'AbortError') return; said.textContent = "couldn't copy, use the address bar"; }
+    await navigator.clipboard.writeText(location.href); said.textContent = 'Link copied';
+  } catch (e) { if (e.name === 'AbortError') return; said.textContent = "Couldn't copy, use the address bar"; }
   setTimeout(() => { said.textContent = ''; }, 2500);
 };
 
@@ -66,7 +66,7 @@ const toggle = d => {
   const open = !d.open; Object.values(dialogs).forEach(o => o.open && o.close());
   if (!open) return; d.showModal();
   if (d === palette) { query.value = ''; search(); }
-  if (d === terminal) { if (!out.childNodes.length) print("type 'help' for available commands"); cmd.focus(); }
+  if (d === terminal) { if (!out.childNodes.length) print("Type 'help' for available commands"); cmd.focus(); }
 };
 $$('[data-open]').forEach(b => { b.onclick = () => toggle(dialogs[b.dataset.open]); });
 $$('[data-close]').forEach(b => { b.onclick = () => b.closest('dialog').close(); });
@@ -81,7 +81,7 @@ const search = () => {
     const li = document.createElement('li'), a = document.createElement('a'), k = document.createElement('small');
     li.id = `r${n}`; li.setAttribute('role', 'option'); a.href = i.u; a.tabIndex = -1; a.textContent = i.t; k.textContent = i.k; a.append(k); li.append(a); a.onclick = () => palette.close(); return li;
   }));
-  if (!results.children.length) { const p = document.createElement('p'); p.textContent = 'nothing matches'; results.append(p); }
+  if (!results.children.length) { const p = document.createElement('p'); p.textContent = 'Nothing matches'; results.append(p); }
   mark();
 };
 query.oninput = search;
@@ -97,7 +97,7 @@ const out = $('.out', terminal), cmd = $('#cmd'), past = []; let back = 0;
 const print = (text, prompt) => { const d = document.createElement('div'); if (prompt) { const p = document.createElement('span'); p.className = 'p'; p.textContent = `${term.me.handle}@corner:~$ `; d.append(p); } d.append(text); out.append(d); };
 const table = rows => rows.map(([a, ...b]) => `  ${a.padEnd(14)} ${b.join('  ')}`).join('\n');
 const commands = {
-  help: () => 'available commands:\n' + table([['whoami', 'who built this'], ['ls', 'list sections'], ['ls projects', 'list projects'], ['skills', 'tech stack'], ['cat resume', 'work and wins'], ['open <name>', 'go somewhere, e.g. open sniplink'], ['clear', 'clear terminal'], ['exit', 'close']]),
+  help: () => 'Available commands:\n' + table([['whoami', 'Who built this'], ['ls', 'List sections'], ['ls projects', 'List projects'], ['skills', 'Tech stack'], ['cat resume', 'Work and wins'], ['open <name>', 'Go somewhere, e.g. open sniplink'], ['clear', 'Clear terminal'], ['exit', 'Close']]),
   whoami: () => term.me.description, ls: () => term.sections.map(s => `${s}/`).join('  '), 'ls projects': () => table(term.projects),
   skills: () => table(Object.entries(term.skills)), 'cat resume': () => `${table(term.work.map(([w, n, r]) => [w, `${n}, ${r}`]))}\n\n${table(term.wins)}`,
   clear: () => { out.replaceChildren(); }, exit: () => { terminal.close(); }, q: () => { terminal.close(); },
@@ -105,11 +105,11 @@ const commands = {
 $('form', terminal).onsubmit = e => {
   e.preventDefault(); const line = cmd.value.trim().replace(/\s+/g, ' '); cmd.value = ''; if (!line) return;
   past.push(line); back = past.length; print(line, true);
-  const name = line.startsWith('open ') && line.slice(5).replace(/^\/|\/$/g, '').replace('projects/', '');
+  const name = line.startsWith('open ') && line.slice(5).toLowerCase().replace(/^\/|\/$/g, '').replace('projects/', '');
   if (name) {
     const to = term.sections.includes(name) ? `${root}#${name}` : term.projects.some(p => p[0] === name) ? `${root}projects/${name}/` : null;
-    if (to) { terminal.close(); location.href = to; } else print(`open: ${name}: no such page. try 'ls projects'`);
-  } else { const text = Object.hasOwn(commands, line) ? commands[line]() : `${line}: command not found. type 'help'`; if (text) print(text); }
+    if (to) { terminal.close(); location.href = to; } else print(`open: ${name}: no such page. Try 'ls projects'`);
+  } else { const text = Object.hasOwn(commands, line) ? commands[line]() : `${line}: command not found. Type 'help'`; if (text) print(text); }
   cmd.scrollIntoView({ block: 'nearest' });
 };
 cmd.onkeydown = e => { if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return; e.preventDefault(); back = Math.min(past.length, Math.max(0, back + (e.key === 'ArrowUp' ? -1 : 1))); cmd.value = past[back] ?? ''; };

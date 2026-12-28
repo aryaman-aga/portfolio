@@ -74,7 +74,7 @@ canvas { image-rendering: pixelated; display: block; }
 .grid a { display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: center; text-decoration: none; line-height: 1.5; }
 .grid canvas { width: 112px; height: auto; } .grid a > span > span { display: block; }
 
-.wins li { display: grid; grid-template-columns: 84px 44px 1fr; align-items: baseline; padding: 9px 0; }
+.wins li { display: grid; grid-template-columns: 96px 44px 1fr; align-items: baseline; padding: 9px 0; }
 .wins li > :last-child { position: relative; text-decoration: none; padding-left: 0; } .wins a:hover { text-decoration: underline; }
 .wins { --dot: #e3a74d; } .group { font-size: .85rem; } .value { color: var(--dim); font-size: .85rem; font-variant-numeric: tabular-nums; }
 .wins li > :last-child { margin-left: 22px; } .wins li > :last-child::before { content: ''; position: absolute; left: -16px; top: .72em; width: 3px; height: 3px; background: var(--dot); }

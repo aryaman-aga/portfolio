@@ -36,8 +36,8 @@ const kbd = k => `<kbd>${k}</kbd>`;
 const mark = m => `<span class="tile letter" aria-hidden="true">${m}</span>`;
 
 const index = r => [
-  ...['home:#intro', 'work:#work', 'live:#live', 'projects:#projects', 'wins:#wins'].map(s => { const [t, h] = s.split(':'); return { t, k: 'section', u: r + h }; }),
-  ...projects.map(p => ({ t: p.title, k: `project · ${p.year}`, u: `${r}projects/${p.slug}/` })),
+  ...['Home:#intro', 'Work:#work', 'Live:#live', 'Projects:#projects', 'Wins:#wins'].map(s => { const [t, h] = s.split(':'); return { t, k: 'Section', u: r + h }; }),
+  ...projects.map(p => ({ t: p.title, k: `Project · ${p.year}`, u: `${r}projects/${p.slug}/` })),
 ];
 const terminalData = { me, skills, sections: ['work', 'live', 'projects', 'wins'], projects: projects.map(p => [p.slug, p.line]), work: work.map(w => [w.when, w.name, w.role]), wins: wins.map(w => [w[1], w[2]]) };
 
@@ -53,11 +53,11 @@ const page = ({ r, path, title, description, body, cls = '' }) => `<!doctype htm
 <body class="${cls}" data-root="${r}"><a class="skip" href="#main">Skip to content</a>
 ${body}
 <footer><div class="foot"><a href="https://github.com/${me.repo}" ${ext}>${icon(I.commit)} ${me.repo}${commit ? ` <span>${commit.slice(0, 7)}</span>` : ''}</a>
-<button data-open="shortcuts">${kbd('/')} shortcuts</button><button data-open="palette">${kbd('⌘K')} search</button>${cls === 'home' ? '<button class="motion">pause motion</button>' : ''}
-<details class="colophon"><summary>${icon(I.chevron)} colophon</summary><p>Plain HTML, CSS and JavaScript from one small build script. Set in Literata. Every drawing is code, dithered onto a canvas. Design inspired by <a href="https://funinkina.com" ${ext}>funinkina.com</a>.</p></details></div></footer>
+<button data-open="shortcuts">${kbd('/')} Shortcuts</button><button data-open="palette">${kbd('⌘K')} Search</button>${cls === 'home' ? '<button class="motion">Pause motion</button>' : ''}
+<details class="colophon"><summary>${icon(I.chevron)} Colophon</summary><p>Plain HTML, CSS and JavaScript from one small build script. Set in Literata. Every drawing is code, dithered onto a canvas.</p></details></div></footer>
 <button class="theme" aria-label="Switch between light and dark">${icon(I.sun, 'sun')}${icon(I.moon, 'moon')}</button>
-<dialog id="palette" aria-label="Search"><input type="text" placeholder="jump to a project or section…" aria-label="Search projects and sections" role="combobox" aria-expanded="true" aria-controls="results" autocomplete="off" spellcheck="false"><ul id="results" role="listbox" aria-label="Results"></ul><p class="keys">${kbd('↑')}${kbd('↓')} move ${kbd('↵')} open ${kbd('esc')} close</p></dialog>
-<dialog id="shortcuts" aria-labelledby="sc-title"><h2 id="sc-title">Keyboard shortcuts</h2><dl>${[['h', 'Home'], ['w', 'Work'], ['p', 'Projects'], ['⌘K', 'Search'], ['`', 'Toggle terminal'], ['/', 'Show this panel']].map(([k, d]) => `<div><dt>${kbd(k)}</dt><dd>${d}</dd></div>`).join('')}</dl><button data-close>close</button></dialog>
+<dialog id="palette" aria-label="Search"><input type="text" placeholder="Jump to a project or section…" aria-label="Search projects and sections" role="combobox" aria-expanded="true" aria-controls="results" autocomplete="off" spellcheck="false"><ul id="results" role="listbox" aria-label="Results"></ul><p class="keys">${kbd('↑')}${kbd('↓')} Move ${kbd('↵')} Open ${kbd('esc')} Close</p></dialog>
+<dialog id="shortcuts" aria-labelledby="sc-title"><h2 id="sc-title">Keyboard shortcuts</h2><dl>${[['h', 'Home'], ['w', 'Work'], ['p', 'Projects'], ['⌘K', 'Search'], ['`', 'Toggle terminal'], ['/', 'Show this panel']].map(([k, d]) => `<div><dt>${kbd(k)}</dt><dd>${d}</dd></div>`).join('')}</dl><button data-close>Close</button></dialog>
 <dialog id="terminal" aria-label="Terminal"><header><button data-close aria-label="Close terminal"></button><i></i><i></i><span>${me.handle}@corner: bash</span></header><div class="screen"><div class="out" role="log"></div><form><label for="cmd">${me.handle}@corner:~$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false"></form></div></dialog>
 <script type="application/json" id="data">${JSON.stringify({ index: index(r), term: terminalData }).replace(/</g, '\\u003c')}</script>
 </body></html>`;
@@ -71,21 +71,21 @@ const row = w => {
   return `<li>${w.points ? `<details><summary>${head} ${icon(I.chevron, 'chev')}</span></summary><div class="more"><p class="meta">${w.role} · ${w.meta}</p><ul>${w.points.map(p => `<li>${p}</li>`).join('')}</ul>${w.stack ? `<p class="meta">${w.stack}</p>` : ''}</div></details>` : `<div class="summary">${head}</span></div>`}</li>`;
 };
 
-const home = page({ r: './', path: '', cls: 'home', title: `${me.name.toLowerCase()}'s corner`, description: me.description, body: `
+const home = page({ r: './', path: '', cls: 'home', title: `${me.name}'s Corner`, description: me.description, body: `
 <div class="banner" aria-hidden="true"><canvas></canvas></div>
 <main id="main">
-<section id="intro"><header><h1>${me.name}</h1><p class="place">${tile(I.pin)} ${me.city} · <time class="clock" title="My local time">ist</time></p></header>
-<p>backend engineer, with a soft spot for machine learning you can trust. i like building things people can actually use. studying maths and computing at <span class="nb">${tile(I.nsut)} ${hover(by('NSUT'), '#work')}</span>, a knight on <span class="nb">${tile(I.leetcode)} <a href="${me.leetcode}" ${ext}>leetcode</a></span>, and joining <span class="nb">${mark('B')} ${hover(by('BlackRock'), '#work')}</span> next.</p>
-<p class="reach">reach out on <span class="nb">${tile(I.mail)} <a href="mailto:${me.email}">email</a></span> or <span class="nb">${tile(I.linkedin)} <a href="${me.linkedin}" ${ext}>linkedin</a></span> · <span class="nb">${tile(I.github)} <a href="${me.github}" ${ext}>github</a></span></p></section>
-<section id="work"><h2>work</h2><div class="timeline"><canvas class="plant" aria-hidden="true"></canvas><ol>${work.map(row).join('')}</ol></div></section>
-<section id="live"><h2>live</h2><ul class="cards">${live.map(l => `<li><a href="${l.url}" ${ext}><canvas data-thumb="live-${l.name}" width="86" height="54" aria-hidden="true"></canvas><span><strong><b>${l.name}</b>${l.host}</strong><span>${l.line}</span></span></a></li>`).join('')}</ul></section>
-<section id="projects"><h2>projects <small>backend, ai agents and a bit of security</small></h2><ul class="grid">${projects.map(p => `<li><a href="projects/${p.slug}/"><canvas data-thumb="${p.slug}" width="52" height="42" aria-hidden="true"></canvas><span><b>${p.name}</b>${p.badge ? ` <small>${p.badge}</small>` : ''}<span>${p.line}</span></span></a></li>`).join('')}</ul></section>
-<section id="wins"><h2>wins</h2><ol class="wins">${wins.map(([g, v, t, u]) => `<li><span class="group">${g}</span><span class="value">${v}</span>${u ? `<a href="${u}"${u.startsWith('http') ? ` ${ext}` : ''}>${t}</a>` : `<span>${t}</span>`}</li>`).join('')}</ol></section>
-<nav class="sections" aria-label="Sections"><canvas class="cat" aria-hidden="true"></canvas><ul>${['intro', 'work', 'live', 'projects', 'wins'].map(s => `<li><a href="#${s}">${s}</a></li>`).join('')}</ul></nav>
+<section id="intro"><header><h1>${me.name}</h1><p class="place">${tile(I.pin)} ${me.city} · <time class="clock" title="My local time">IST</time></p></header>
+<p>Backend engineer, with a soft spot for machine learning you can trust. I like building things people can actually use. Studying maths and computing at <span class="nb">${tile(I.nsut)} ${hover(by('NSUT'), '#work')}</span>, a Knight on <span class="nb">${tile(I.leetcode)} <a href="${me.leetcode}" ${ext}>LeetCode</a></span>, and joining <span class="nb">${mark('B')} ${hover(by('BlackRock'), '#work')}</span> next.</p>
+<p class="reach">Reach out on <span class="nb">${tile(I.mail)} <a href="mailto:${me.email}">Email</a></span> or <span class="nb">${tile(I.linkedin)} <a href="${me.linkedin}" ${ext}>LinkedIn</a></span> · <span class="nb">${tile(I.github)} <a href="${me.github}" ${ext}>GitHub</a></span></p></section>
+<section id="work"><h2>Work</h2><div class="timeline"><canvas class="plant" aria-hidden="true"></canvas><ol>${work.map(row).join('')}</ol></div></section>
+<section id="live"><h2>Live</h2><ul class="cards">${live.map(l => `<li><a href="${l.url}" ${ext}><canvas data-thumb="${l.art}" width="86" height="54" aria-hidden="true"></canvas><span><strong><b>${l.name}</b>${l.host}</strong><span>${l.line}</span></span></a></li>`).join('')}</ul></section>
+<section id="projects"><h2>Projects <small>Backend, AI agents and a bit of security</small></h2><ul class="grid">${projects.map(p => `<li><a href="projects/${p.slug}/"><canvas data-thumb="${p.slug}" width="52" height="42" aria-hidden="true"></canvas><span><b>${p.name}</b>${p.badge ? ` <small>${p.badge}</small>` : ''}<span>${p.line}</span></span></a></li>`).join('')}</ul></section>
+<section id="wins"><h2>Wins</h2><ol class="wins">${wins.map(([g, v, t, u]) => `<li><span class="group">${g}</span><span class="value">${v}</span>${u ? `<a href="${u}"${u.startsWith('http') ? ` ${ext}` : ''}>${t}</a>` : `<span>${t}</span>`}</li>`).join('')}</ol></section>
+<nav class="sections" aria-label="Sections"><canvas class="cat" aria-hidden="true"></canvas><ul>${['intro', 'work', 'live', 'projects', 'wins'].map(s => `<li><a href="#${s}">${s[0].toUpperCase() + s.slice(1)}</a></li>`).join('')}</ul></nav>
 </main>` });
 
-const project = p => page({ r: '../../', path: `projects/${p.slug}/`, cls: 'post', title: `${p.title} | ${me.name.toLowerCase()}'s corner`, description: p.sub, body: `
-<main id="main"><a class="back" href="../../#projects">${icon(I.back)} back</a>
+const project = p => page({ r: '../../', path: `projects/${p.slug}/`, cls: 'post', title: `${p.title} | ${me.name}'s Corner`, description: p.sub, body: `
+<main id="main"><a class="back" href="../../#projects">${icon(I.back)} Back</a>
 <article><p class="meta">${p.year}${p.badge ? ` &nbsp; ${p.badge}` : ''}</p><h1>${p.title}</h1><p class="sub">${p.sub}</p>
 <div class="bar"><ul class="tags">${p.tags.map(t => `<li>${t}</li>`).join('')}</ul><button class="share" aria-label="Share this page">${icon(I.share)}</button><span class="said" role="status"></span></div>
 ${p.shot ? `<img class="hero" src="../../shots/${p.shot}.jpg" alt="Screenshot of the ${p.title} site" width="760" height="475">` : `<div class="hero art"><canvas data-thumb="${p.slug}" width="52" height="42" aria-hidden="true"></canvas></div>`}
