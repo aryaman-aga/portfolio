@@ -38,9 +38,9 @@ canvas { image-rendering: pixelated; display: block; }
 .home footer { scroll-snap-align: end; }
 .home section > h2 { margin-bottom: 28px; }
 #intro { gap: 34px; color: var(--soft); }
-#intro h1 { color: var(--text); font-size: clamp(2rem, 10.4vw, 3.25rem); font-weight: 500; line-height: 1.08; letter-spacing: -.022em; }
+#intro h1 { color: var(--text); font-size: clamp(1.75rem, 8.2vw, 2.5rem); font-weight: 500; line-height: 1.12; letter-spacing: -.018em; }
 #intro p { margin: 0; } #intro p + p:not(.reach) { margin-top: -14px; }
-#intro .place { margin-top: 12px; }
+#intro .place { margin-top: 8px; }
 #intro a { color: var(--text); font-weight: 500; }
 .clock { color: var(--dim); font-variant-numeric: tabular-nums; }
 #intro .reach { color: var(--dim); } .reach a { text-decoration: none; }
