@@ -74,7 +74,7 @@ const row = w => {
 const home = page({ r: './', path: '', cls: 'home', title: `${me.name}'s Corner`, description: me.description, body: `
 <div class="banner" aria-hidden="true"><canvas></canvas></div>
 <main id="main">
-<section id="intro"><header><h1 translate="no">${me.name}</h1><p class="place">${tile(I.pin)} ${me.city} · <time class="clock" title="My local time">IST</time></p></header>
+<section id="intro"><header><h1>Hi, I’m <span translate="no">${me.name.split(' ')[0]}</span></h1><p class="place">${tile(I.pin)} ${me.city} · <time class="clock" title="My local time">IST</time></p></header>
 <p>Backend engineer, with a soft spot for machine learning you can trust. I like building things people can actually use. Studying maths and computing at <span class="nb">${tile(I.nsut)} ${hover(by('NSUT'), '#work')}</span>, a Knight on <span class="nb">${tile(I.leetcode)} <a href="${me.leetcode}" ${ext}>LeetCode</a></span>, and joining <span class="nb">${mark('B')} ${hover(by('BlackRock'), '#work')}</span> next.</p>
 <p>I also take photos (yup, that’s my hobby).</p>
 <p class="reach">Reach out on <span class="nb">${tile(I.mail)} <a href="mailto:${me.email}">Email</a>,</span> <span class="nb">${tile(I.linkedin)} <a href="${me.linkedin}" ${ext}>LinkedIn</a></span> or <span class="nb">${tile(I.github)} <a href="${me.github}" ${ext}>GitHub</a></span></p></section>
