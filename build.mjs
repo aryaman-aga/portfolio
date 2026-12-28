@@ -100,7 +100,7 @@ writeFileSync('dist/index.html', home);
 writeFileSync('dist/404.html', lost);
 for (const p of projects) { mkdirSync(`dist/projects/${p.slug}`, { recursive: true }); writeFileSync(`dist/projects/${p.slug}/index.html`, project(p)); }
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
-writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', ...projects.map(p => `projects/${p.slug}/`)].map(u => `<url><loc>${site}/${u}</loc></url>`).join('')}</urlset>`);
+writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'oncall/', ...projects.map(p => `projects/${p.slug}/`)].map(u => `<url><loc>${site}/${u}</loc></url>`).join('')}</urlset>`);
 writeFileSync('dist/favicon.svg', icon(['..yyyyy..', '.yyyyyyy.', 'yyyyyyyyy', 'yywwwwyyy', 'yyyyyyyyy', 'yyyyywwww', 'rryyyyyrr', '.rrrrrrr.', '..rrrrr..']).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
 // Blue noise: each point lands in the emptiest spot left. About 100 ms, so it runs here and not in the browser.
 const T = 64, order = new Uint8Array(T * T), energy = Float32Array.from({ length: T * T }, (_, i) => (i * 7919 % 4096) / 4096e3);

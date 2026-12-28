@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>On-Call Agent: break it at 3 am</title>
+<meta name="description" content="Break a made-up app at 3 am. Four AI agents look for the cause, and only wake you if they can't be sure.">
+<meta name="theme-color" content="#0f2f3e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2f3e'/%3E%3Cpath d='M10 6h12l5 13H5z' fill='%23ffd25e'/%3E%3Cpath d='M14.5 19h3v7h-3z' fill='%23e8f1f2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="demo.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../projects/oncall/">On-Call Agent</a>
+  <p class="state" id="state" aria-hidden="true"></p>
+</div></header>
+
+<main class="wrap">
+  <section class="room">
+    <div class="ask">
+      <h1>It's 3:07 am and you're on call. What breaks?</h1>
+      <div class="picks" id="picks" role="group" aria-label="What breaks"></div>
+    </div>
+    <div role="status"><p class="headline" id="headline"></p><p class="sub" id="sub"></p></div>
+    <svg class="bed" viewBox="14 36 406 242" aria-hidden="true">
+      <path class="glow" d="M300 92h74l46 158H254z"/>
+      <path class="shade" d="M316 44h42l18 48h-78z"/><path class="wood" d="M333 92h8v84h-8z"/>
+      <path class="wood" d="M298 176h78v12h-78zM304 188h8v82h-8zM362 188h8v82h-8z"/>
+      <path class="wood" d="M20 120h14v150H20zM20 236h250v16H20zM256 206h14v64h-14z"/>
+      <path class="mattress" d="M34 204h222v32H34z"/><rect class="pillow" x="38" y="172" width="70" height="34" rx="15"/>
+      <g class="asleep"><circle class="skin" cx="86" cy="166" r="24"/><path class="hair" d="M61 168a25 25 0 0 1 44-17c-15 3-27 4-34 18z"/><path class="lid" d="M88 170q6 5 12 0"/><path class="quilt" d="M98 210c4-34 40-46 78-42 42 4 74 18 82 42v18H98z"/></g>
+      <g class="awake"><path class="body" d="M84 214c0-44 12-66 36-66s36 22 36 66z"/><circle class="skin" cx="121" cy="122" r="25"/><path class="hair" d="M95 122c-2-34 48-40 52-6-16 0-28-4-36-12-2 8-8 14-16 18z"/><circle class="eye" cx="122" cy="125" r="3"/><circle class="eye" cx="137" cy="125" r="3"/><path class="quilt" d="M78 212c50-14 140-14 180 2v14H78z"/></g>
+    </svg>
+  </section>
+
+  <section class="look" aria-labelledby="look-title">
+    <div>
+      <h2 id="look-title">Four agents look at once</h2>
+      <p class="intro">Each one reads a different place. Switch one off to see what they'd conclude without it.</p>
+      <ul class="agents" id="agents"></ul>
+    </div>
+    <div class="sure">
+      <h2>How sure are they?</h2>
+      <p class="intro">An answer has to reach 90%. Anything less wakes you.</p>
+      <ul class="suspects" id="suspects"></ul>
+    </div>
+  </section>
+
+  <section class="how" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <ol>
+      <li><b>An alert starts it.</b> Something in the app fails, and the alert says where and how.</li>
+      <li><b>The agents split up.</b> Logs, monitoring, the database and past incidents are read at the same time, so it takes as long as the slowest agent.
+        <div class="race" id="race"></div></li>
+      <li><b>Their evidence is combined.</b> Every finding makes some causes more likely and others less. One clue is never enough.</li>
+      <li><b>The answer is checked.</b> At 90% or more, it names the cause and suggests a fix. Below that, it hands you everything it found instead of guessing.</li>
+    </ol>
+  </section>
+
+  <section class="real" aria-labelledby="real-title">
+    <h2 id="real-title">What's real here</h2>
+    <p>The way it works is real. Aryaman Agarwal built the original with Google ADK 2.0, Pydantic, FastMCP and Claude Sonnet, and its code is private.</p>
+    <p>Everything you see on this page is made up: the lunch delivery app, its logs, its numbers and its timings. Fixed rules stand in for the language model, so nothing here calls an AI.</p>
+    <p><a href="../projects/oncall/">Read about the project</a></p>
+  </section>
+</main>
+</body>
+</html>

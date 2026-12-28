@@ -42,10 +42,10 @@ export const projects = [
 <h2>What happens on a redirect</h2><p>Each redirect checks <b>Redis</b> first and only falls back to MongoDB on a miss, which keeps database reads down. <b>Rate limiting</b>, also in Redis, protects the service when someone gets enthusiastic.</p>
 <p>The React app runs on Vercel and the Flask API on Render.</p>` },
   { slug: 'oncall', name: 'On-Call Agent', title: 'On-Call Agent', year: '2026', line: 'Investigates production incidents before you do',
-    sub: 'A multi-agent system that triages incidents and looks for the root cause', tags: ['Python', 'Google ADK 2.0', 'Pydantic', 'FastMCP', 'Claude Sonnet'],
+    sub: 'A multi-agent system that triages incidents and looks for the root cause', tags: ['Python', 'Google ADK 2.0', 'Pydantic', 'FastMCP', 'Claude Sonnet'], demo: '../../oncall/',
     body: `<p>When something breaks in production, the clues are spread across logs, databases and dashboards. This system sends a team of AI agents to collect them and work out what went wrong.</p>
 <h2>How it works</h2><ul><li>Agents look through <b>logs, databases, monitoring systems and past incidents</b> to triage the problem and find its root cause.</li><li>A graph-based workflow engine runs them <b>in parallel</b>, then brings their evidence together.</li><li>Each conclusion is checked against a <b>confidence score</b>. When the evidence is thin, it hands over to a human.</li></ul>
-<p>I built it at Freecharge, so the code isn't public.</p>` },
+<p>I built it at Freecharge, so the code isn't public. The demo shows the same idea on a made-up app: you break it, and the agents look for the cause.</p>` },
   { slug: 'robusthft', name: 'RobustHFT', title: 'RobustHFT-AgentLab', year: '2026', line: 'Defends AI trading agents from fake news',
     sub: 'A defense against misinformation for LLM trading agents, and a fair way to measure it', tags: ['Python', 'LLM Agents', 'Security', 'Statistics'], repo: gh('RobustHFT-AgentLab'), demo: 'https://aryaman-aga.github.io/RobustHFT-AgentLab/demo.html',
     body: `<p>An AI trading agent reads the news to decide whether to buy, sell or hold. Slip it subtly edited news and you can change its trades. An attacker controls what the agent <em>reads</em>, but not what the market <em>does</em>, so this defense checks each story against prices and trusts it less when the two disagree.</p>
