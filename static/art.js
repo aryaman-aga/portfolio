@@ -351,7 +351,7 @@ export function banner(canvas) {
     if (from && mix < 1) g.blend(from, mix); else from = null;
     g.paint(ctx); shown = g;
   };
-  const loop = time => { if (!reduced.matches && !motion.off && time - last > 30) { last = time; render(); } requestAnimationFrame(loop); };
+  const loop = time => { if (!reduced.matches && !motion.off && time - last > 30 && canvas.getBoundingClientRect().bottom > 0) { last = time; render(); } requestAnimationFrame(loop); };
   size(); requestAnimationFrame(loop);
   addEventListener('resize', () => { size(); render(); });
   // Dissolve from whatever is on screen, even if that is itself half way through a dissolve.

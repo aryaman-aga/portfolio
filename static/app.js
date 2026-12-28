@@ -19,6 +19,8 @@ $('.theme').onclick = () => {
 // home: banner, clock, plant and the cat that follows you down the page
 if ($('.home')) {
   const art = banner($('.banner canvas')); redraws.push(art.render);
+  // On phones the banner scrolls away with the intro, so it keeps the intro's scene.
+  const scene = id => art.show(getComputedStyle($('.banner')).position === 'fixed' ? id : 'intro');
   const time = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' });
   const tick = () => { $('.clock').textContent = `${time.format()} IST`; }; tick(); setInterval(tick, 10000);
 
@@ -48,7 +50,7 @@ if ($('.home')) {
   const go = id => {
     if (at === id) return; const first = at === null; at = id;
     $$('a', nav).forEach(a => a.hash === `#${id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-    to = place($(`a[href="#${id}"]`, nav)); art.show(id);
+    to = place($(`a[href="#${id}"]`, nav)); scene(id);
     if (first || still()) jump(); else if (!frame) { last = performance.now(); frame = requestAnimationFrame(walk); }
   };
   setInterval(() => { if (document.hidden || still() || frame) return; zzz = (zzz + 1) % 4; pose(); }, 640);
@@ -57,7 +59,7 @@ if ($('.home')) {
   const sections = $$('.home section');
   const spot = () => { const mid = innerHeight / 2; go(sections.findLast(s => s.getBoundingClientRect().top <= mid)?.id ?? 'intro'); };
   addEventListener('scroll', spot, { passive: true }); spot();
-  const settle = () => { to = place($('[aria-current]', nav)); if (!frame) jump(); };
+  const settle = () => { scene(at); to = place($('[aria-current]', nav)); if (!frame) jump(); };
   addEventListener('resize', settle); document.fonts?.ready.then(settle);
 }
 
